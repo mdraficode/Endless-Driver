@@ -499,6 +499,44 @@ export class PauseMenu {
     syncNightToggle();
     nightPanel.append(nightCopy, nightToggle);
 
+    const motionPanel = document.createElement('section');
+    motionPanel.className = 'pause-menu-night-panel';
+    const motionCopy = document.createElement('div');
+    motionCopy.className = 'pause-menu-night-copy';
+    const motionTitle = document.createElement('strong');
+    motionTitle.textContent = 'Reduce Motion';
+    const motionDescription = document.createElement('span');
+    motionDescription.textContent =
+      'Accessibility: calms camera shake after impacts. Applies immediately — recommended if fast camera movement makes you uncomfortable.';
+    motionCopy.append(motionTitle, motionDescription);
+    const motionToggle = document.createElement('button');
+    motionToggle.className = 'pause-menu-night-toggle';
+    motionToggle.type = 'button';
+    motionToggle.setAttribute('role', 'switch');
+    motionToggle.setAttribute('aria-label', 'Reduce Motion');
+    motionToggle.dataset['reduceMotionToggle'] = 'true';
+    const motionState = document.createElement('span');
+    motionState.className = 'pause-menu-night-state';
+    const motionTrack = document.createElement('span');
+    motionTrack.className = 'pause-menu-night-track';
+    motionTrack.setAttribute('aria-hidden', 'true');
+    const motionThumb = document.createElement('span');
+    motionThumb.className = 'pause-menu-night-thumb';
+    motionTrack.append(motionThumb);
+    motionToggle.append(motionState, motionTrack);
+    const syncMotionToggle = (): void => {
+      const enabled = this.#preferences.reduceMotion;
+      motionToggle.classList.toggle('is-active', enabled);
+      motionToggle.setAttribute('aria-checked', String(enabled));
+      motionState.textContent = enabled ? 'ON' : 'OFF';
+    };
+    motionToggle.addEventListener('click', () => {
+      this.#setPreference('reduceMotion', !this.#preferences.reduceMotion);
+      syncMotionToggle();
+    });
+    syncMotionToggle();
+    motionPanel.append(motionCopy, motionToggle);
+
     const weatherPanel = document.createElement('section');
     weatherPanel.className = 'pause-menu-night-panel';
     const weatherCopy = document.createElement('div');
@@ -581,13 +619,14 @@ export class PauseMenu {
     calloutTitle.textContent = 'Your options are remembered';
     const calloutText = document.createElement('span');
     calloutText.textContent =
-      'Changes are saved as you make them. Weather, touch layout, button size, Night Mood and car model apply immediately; restart for steering response, start camera, traffic or graphics changes. A season preview lasts this drive only — the world’s own season returns on relaunch.';
+      'Changes are saved as you make them. Weather, touch layout, button size, Night Mood, Reduce Motion and car model apply immediately; restart for steering response, start camera, traffic or graphics changes. A season preview lasts this drive only — the world’s own season returns on relaunch.';
     callout.append(calloutTitle, calloutText);
     page.append(
       heading,
       intro,
       statusGrid,
       nightPanel,
+      motionPanel,
       weatherPanel,
       ...(seasonPanel === null ? [] : [seasonPanel]),
       callout,
