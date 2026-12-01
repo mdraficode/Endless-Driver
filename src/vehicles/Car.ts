@@ -765,29 +765,40 @@ export class Car {
       );
       wheel.slipAngle = slipAngle;
 
+      // Friction budget for this wheel (load + surface), computed first: the driver assists
+      // below cap the longitudinal demand as a fraction of it.
+      const frictionLimit =
+        effectiveFriction(wheel.tireLoad, this.#referenceLoad, tires) *
+        wheel.tireLoad *
+        wheel.surfaceGripModifier;
+      const gripLimit = frictionLimit * tires.longitudinalSaturation;
+      const assists = config.drivingAssists;
+
       // Longitudinal demand: drive, service brakes, handbrake, rolling resistance.
       const motionSign =
         Math.abs(velocityLongitudinal) > BRAKE_DEADBAND_SPEED ? Math.sign(velocityLongitudinal) : 0;
       let longitudinalForce = 0;
       if (drivenWheelIndices.includes(definition.index)) {
         // The drivetrain already reports a signed force (negative in reverse), so no extra sign.
-        longitudinalForce += driveForcePerWheel;
+        // TCS: hold the drive below the traction limit so a hard launch limits wheelspin and
+        // reserves the friction circle for steering. 1.0 disables TCS.
+        const tractionCap = frictionLimit * assists.tractionGripFraction;
+        longitudinalForce += clamp(driveForcePerWheel, -tractionCap, tractionCap);
       }
       const brakeForce = definition.isFront ? config.brakes.frontForce : config.brakes.rearForce;
       // In reverse the brake key is reverse throttle, so it must not also brake the wheels.
+      // ABS: modulate the brake below lock so the wheel keeps rotating and lateral grip
+      // survives a hard stop. 1.0 disables ABS.
       if (!reversing) {
-        longitudinalForce -= brakeForce * actions.brake * motionSign;
+        const absCap = frictionLimit * assists.absGripFraction;
+        longitudinalForce -= clamp(brakeForce * actions.brake, 0, absCap) * motionSign;
       }
       if (handbrake && !definition.isFront) {
+        // The handbrake deliberately bypasses ABS — locking the rear is its whole point.
         longitudinalForce -= config.brakes.handbrakeForce * motionSign;
       }
       longitudinalForce -= wheel.surfaceRollingResistance * normalLoad * motionSign;
 
-      const frictionLimit =
-        effectiveFriction(wheel.tireLoad, this.#referenceLoad, tires) *
-        wheel.tireLoad *
-        wheel.surfaceGripModifier;
-      const gripLimit = frictionLimit * tires.longitudinalSaturation;
       const clampedLongitudinal = clamp(longitudinalForce, -gripLimit, gripLimit);
 
       const handbrakeScale = handbrake && !definition.isFront ? tires.handbrakeGripScale : 1;

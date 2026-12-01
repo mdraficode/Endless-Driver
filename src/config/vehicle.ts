@@ -200,6 +200,22 @@ export interface SpawnConfig {
   readonly yaw: number;
 }
 
+/**
+ * Driver assists (physics-tuning). Both cap a wheel's longitudinal force demand to a fraction
+ * of its friction limit so the tire stays just below the friction-circle peak, reserving lateral
+ * grip:
+ * - **ABS** modulates the brakes so a hard stop keeps the wheels rotating (steerable), not locked.
+ * - **TCS** modulates the drive so a hard launch limits wheelspin and keeps the circle for steering.
+ * A value of `1.0` disables the assist (the wheel may reach the full friction limit). The
+ * friction-circle clamp still applies on top, so these are *tighter* ceilings, not the only cap.
+ */
+export interface DrivingAssistsConfig {
+  /** ABS: brakes are held below this fraction of the friction limit. 1.0 disables ABS. */
+  readonly absGripFraction: number;
+  /** TCS: drive is held below this fraction of the friction limit. 1.0 disables TCS. */
+  readonly tractionGripFraction: number;
+}
+
 export interface VehicleConfig {
   readonly chassis: ChassisConfig;
   readonly wheels: WheelConfig;
@@ -208,6 +224,7 @@ export interface VehicleConfig {
   readonly brakes: BrakeConfig;
   readonly steering: SteeringConfig;
   readonly stability: StabilityConfig;
+  readonly drivingAssists: DrivingAssistsConfig;
   readonly aero: AeroConfig;
   readonly spawn: SpawnConfig;
 }
@@ -283,16 +300,20 @@ const HANDLING_MODE_PROFILES: Readonly<
     {
       readonly steering: Readonly<Partial<SteeringConfig>>;
       readonly stability: Readonly<Partial<StabilityConfig>>;
+      readonly drivingAssists: Readonly<Partial<DrivingAssistsConfig>>;
       readonly tires: Readonly<Partial<TireConfig>>;
       readonly wheels: Readonly<Partial<WheelConfig>>;
       readonly aero: Readonly<Partial<AeroConfig>>;
     }
   >
 > = {
-  arcade: { steering: {}, stability: {}, tires: {}, wheels: {}, aero: {} },
+  // arcade: full electronic help — ABS and TCS both actively modulate the wheels.
+  arcade: { steering: {}, stability: {}, drivingAssists: {}, tires: {}, wheels: {}, aero: {} },
   balanced: {
     steering: { gripBudgetFactor: 1.18, slipReliefFactor: 0.55 },
     stability: { yawResponsePerSecond: 3.4 },
+    // Less intervention: the wheels may run closer to the limit before the electronics bite.
+    drivingAssists: { absGripFraction: 0.96, tractionGripFraction: 0.99 },
     tires: { lateralStiffness: 10.2, relaxationLengthMeters: 0.38 },
     wheels: {
       stiffness: 36000,
@@ -305,6 +326,8 @@ const HANDLING_MODE_PROFILES: Readonly<
   sport: {
     steering: { gripBudgetFactor: 1.12, slipReliefFactor: 0.38 },
     stability: { yawResponsePerSecond: 2.4 },
+    // No electronic help: the driver gets the full friction circle (no ABS/TCS capping).
+    drivingAssists: { absGripFraction: 1, tractionGripFraction: 1 },
     tires: { lateralStiffness: 11, lateralShape: 1.7, relaxationLengthMeters: 0.3 },
     wheels: {
       stiffness: 39000,
@@ -366,6 +389,7 @@ export function applyCarTuning(
     },
     steering: { ...base.steering, ...(profile?.steering ?? {}) },
     stability: { ...base.stability, ...(profile?.stability ?? {}) },
+    drivingAssists: { ...base.drivingAssists, ...(profile?.drivingAssists ?? {}) },
     aero: { ...base.aero, ...(profile?.aero ?? {}) },
   };
 }
@@ -452,6 +476,9 @@ export const VEHICLE_CONFIG: VehicleConfig = {
     slipReliefFactor: 0.7,
     ackermann: 0.25,
   },
+  // Arcade baseline: ABS actively modulates the brakes; TCS trims the drive just below the
+  // friction-circle peak (reserving lateral grip off the line without masking the power slider).
+  drivingAssists: { absGripFraction: 0.92, tractionGripFraction: 0.97 },
   aero: {
     downforceCoefficient: 2.4,
     dragCoefficient: 1,
