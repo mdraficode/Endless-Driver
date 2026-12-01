@@ -178,3 +178,46 @@ export const DEBUG_CAMERA_CONFIG = {
   offset: [0, 6, 16] as readonly [number, number, number],
   targetHeight: 1,
 } as const;
+
+/**
+ * Impact-driven camera shake (game-feel: decaying trauma). A collision's relative closing speed
+ * is turned into a trauma amount; the camera offset is `trauma^2` times the peak, from summed
+ * sines at unrelated rates. Values are tuned per camera: the chase cam is wide and free, the
+ * cockpit cam is seated and restrained.
+ */
+export interface TraumaConfig {
+  /** Trauma lost per second of real time; 1/decay is the time to fully settle from a max hit. */
+  readonly decayPerSecond: number;
+  /** Peak horizontal shake offset in metres (camera-local right). */
+  readonly maxOffsetMeters: number;
+  /** Peak vertical shake offset in metres (camera-local up). */
+  readonly maxVerticalOffsetMeters: number;
+  /** Peak shake roll in radians. */
+  readonly maxRollRadians: number;
+  /** Below this relative closing speed (m/s) an impact does not shake. */
+  readonly minImpactMps: number;
+  /** Relative closing speed (m/s) at which the trauma amount saturates to its maximum. */
+  readonly maxImpactMps: number;
+  /** Trauma added at `minImpactMps`; the amount eases up to 1 by `maxImpactMps`. */
+  readonly baseAmount: number;
+}
+
+export const CHASE_TRAUMA_CONFIG: TraumaConfig = {
+  decayPerSecond: 3.4,
+  maxOffsetMeters: 0.42,
+  maxVerticalOffsetMeters: 0.22,
+  maxRollRadians: 0.05,
+  minImpactMps: 3,
+  maxImpactMps: 20,
+  baseAmount: 0.28,
+};
+
+export const COCKPIT_TRAUMA_CONFIG: TraumaConfig = {
+  decayPerSecond: 3.4,
+  maxOffsetMeters: 0.05,
+  maxVerticalOffsetMeters: 0.03,
+  maxRollRadians: 0.012,
+  minImpactMps: 3,
+  maxImpactMps: 20,
+  baseAmount: 0.3,
+};

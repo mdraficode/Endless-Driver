@@ -209,6 +209,8 @@ export interface ApplicationOptions {
   readonly clock?: EnvironmentClockOptions | undefined;
   /** Persistent night-mood preset; ignored by the entrypoint when `?time=` explicitly overrides it. */
   readonly nightMood?: boolean;
+  /** Accessibility (game-feel): reduce impact camera shake. Off by default. */
+  readonly reduceMotion?: boolean;
   /**
    * Phase 10: the world seed — every launch gets a brand-new generated world (roads, cities,
    * terrain, districts). `?seed=` pins one for captures/bug reports; omit for a fresh roll.
@@ -698,6 +700,8 @@ export class Application {
     this.#cockpitCamera = new CockpitCamera(undefined, this.#engine.viewport.aspect);
     this.#cockpitCamera.setEyeAnchor(this.#carVisual.cockpitEyeAnchor);
     this.#cockpitCamera.snapTo(this.#car.getInterpolatedPose(0), this.#car.telemetry);
+    // Apply the accessibility shake setting to both cameras at scene start.
+    this.setReduceMotion(options.reduceMotion ?? false);
     // Free-space swipe orbits the chase camera, or looks around from the cockpit. The canvas is
     // the gesture surface and every on-screen control captures its own pointers, so thumbs on the
     // steering wheel and pedals never fight a finger looking around (owner request 2026-10-17).
@@ -797,6 +801,10 @@ export class Application {
           (otherPosition.z - carPosition.z) * Math.cos(yaw)
         );
         this.#carVisual.triggerImpact(relativeSpeed, lateralOffset, forwardOffset);
+        // Impact shake (game-feel): the same closing speed that deforms the paint also punches
+        // the camera. Both cameras register it; only the active one is rendered.
+        this.#chaseCamera.addImpact(relativeSpeed);
+        this.#cockpitCamera.addImpact(relativeSpeed);
       }),
       this.#engine.onResize((viewport) => {
         this.#scene.resize(viewport);
@@ -961,6 +969,16 @@ export class Application {
   setNightMood(enabled: boolean): void {
     applyNightMoodToClock(this.#clock, enabled);
     this.#applyDaylight();
+  }
+
+  /**
+   * Accessibility (game-feel): reduce impact camera shake. Off (strength 1) is the default;
+   * on (strength 0) keeps the camera perfectly still through collisions. Applied live.
+   */
+  setReduceMotion(enabled: boolean): void {
+    const strength = enabled ? 0 : 1;
+    this.#chaseCamera.setShakeStrength(strength);
+    this.#cockpitCamera.setShakeStrength(strength);
   }
 
   /**
@@ -2196,6 +2214,8 @@ export class Application {
             strongest.lateralOffset,
             strongest.forwardOffset,
           );
+          this.#chaseCamera.addImpact(strongest.impactSpeed);
+          this.#cockpitCamera.addImpact(strongest.impactSpeed);
         }
       }
       // Buildings stop the car; poles fold. Same response contract as trees.

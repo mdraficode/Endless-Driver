@@ -1,9 +1,11 @@
 import { PerspectiveCamera } from 'three';
 import {
   CHASE_CAMERA_CONFIG,
+  CHASE_TRAUMA_CONFIG,
   type ChaseCameraConfig,
   type ChaseCameraView,
 } from '../config/camera';
+import { CameraTrauma } from './Trauma';
 import {
   applyOrbitSwipe,
   CHASE_ORBIT_CONFIG,
@@ -81,6 +83,8 @@ export class ChaseCamera {
   readonly #desiredLook = vec3();
   readonly #offset = vec3();
   readonly #lookOffset = vec3();
+  /** Impact-driven shake: collisions add trauma, the camera offsets by `trauma^2`. */
+  readonly #trauma = new CameraTrauma(CHASE_TRAUMA_CONFIG);
 
   constructor(
     config: ChaseCameraConfig = CHASE_CAMERA_CONFIG,
@@ -184,6 +188,21 @@ export class ChaseCamera {
     this.#orbitTarget = { ...NEUTRAL_ORBIT };
   }
 
+  /** Registers a collision impact (relative closing speed, m/s) for the shake model. */
+  addImpact(impactMps: number): void {
+    this.#trauma.addImpact(impactMps);
+  }
+
+  /** Player accessibility strength for the shake (0 fully still, 1 full). */
+  setShakeStrength(strength: number): void {
+    this.#trauma.strength = strength;
+  }
+
+  /** Current shake trauma, 0..1 (0 when settled) — for diagnostics. */
+  get shakeTrauma(): number {
+    return this.#trauma.value;
+  }
+
   /** Places the camera immediately at the ideal pose (spawn, reset, teleports). */
   snapTo(pose: VehiclePose): void {
     copyVec3(this.#lastPosePosition, pose.position);
@@ -204,6 +223,7 @@ export class ChaseCamera {
     this.#yaw = yawFromQuat(pose.rotation);
     this.resetOrbit();
     this.#orbit = { ...this.#orbitTarget };
+    this.#trauma.reset();
     this.#computeDesired(pose);
     copyVec3(this.#position, this.#desiredPosition);
     copyVec3(this.#lookAt, this.#desiredLook);
@@ -364,6 +384,16 @@ export class ChaseCamera {
     if (Math.abs(this.camera.fov - this.#fov) > 0.01) {
       this.camera.fov = this.#fov;
       this.camera.updateProjectionMatrix();
+    }
+
+    // Impact shake: a decaying trauma offsets the camera in its own frame (right/up + roll), so
+    // it is heading-independent and moves the view, never the simulated pose.
+    this.#trauma.update(deltaSeconds);
+    const shake = this.#trauma.offset;
+    if (shake.x !== 0 || shake.y !== 0 || this.#trauma.roll !== 0) {
+      this.camera.translateX(shake.x);
+      this.camera.translateY(shake.y);
+      this.camera.rotateZ(this.#trauma.roll);
     }
   }
 }

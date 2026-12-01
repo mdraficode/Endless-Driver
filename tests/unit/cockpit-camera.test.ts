@@ -344,3 +344,36 @@ describe('cockpit camera', () => {
     expect(camera.camera.quaternion.angleTo(forwardOrientation)).toBeLessThan(0.001);
   });
 });
+
+describe('cockpit camera impact shake', () => {
+  function settled(): { camera: CockpitCamera; rest: Vector3 } {
+    const camera = new CockpitCamera();
+    camera.update(1 / 60, pose(), telemetry()); // initializes via snapTo
+    for (let frame = 0; frame < 60; frame += 1) {
+      camera.update(1 / 60, pose(), telemetry());
+    }
+    return { camera, rest: camera.camera.position.clone() };
+  }
+
+  it('jolts the eye on impact, then returns exactly to rest', () => {
+    const { camera, rest } = settled();
+    camera.addImpact(20); // a hard hit
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.shakeTrauma).toBeGreaterThan(0);
+    expect(camera.camera.position.distanceTo(rest)).toBeGreaterThan(0.005); // displaced
+
+    for (let frame = 0; frame < 90; frame += 1) {
+      camera.update(1 / 60, pose(), telemetry());
+    }
+    expect(camera.shakeTrauma).toBe(0);
+    expect(camera.camera.position.distanceTo(rest)).toBeLessThan(0.001); // back to rest
+  });
+
+  it('stays still at zero strength under impact', () => {
+    const { camera, rest } = settled();
+    camera.setShakeStrength(0);
+    camera.addImpact(20);
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.camera.position.distanceTo(rest)).toBeLessThan(1e-6);
+  });
+});

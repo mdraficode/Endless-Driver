@@ -38,6 +38,8 @@ export interface GamePreferences {
    * older saved objects have no field and fall back to the arcade defaults.
    */
   readonly carTuning: CarTuning;
+  /** Accessibility (game-feel): reduce impact camera shake. Off by default. */
+  readonly reduceMotion: boolean;
 }
 
 export interface PreferenceStorage {
@@ -64,6 +66,7 @@ export const DEFAULT_GAME_PREFERENCES: Readonly<GamePreferences> = {
   nightMood: true,
   weather: 'clear',
   carTuning: { ...DEFAULT_CAR_TUNING },
+  reduceMotion: false,
 };
 
 const TRAFFIC_INTENSITIES: readonly TrafficIntensity[] = ['off', 'light', 'standard', 'busy'];
@@ -214,6 +217,10 @@ export function readGamePreferences(storage?: PreferenceStorage): GamePreference
         ? parsed['weather']
         : DEFAULT_GAME_PREFERENCES.weather,
       carTuning: parseCarTuning(parsed['carTuning']),
+      reduceMotion:
+        typeof parsed['reduceMotion'] === 'boolean'
+          ? parsed['reduceMotion']
+          : DEFAULT_GAME_PREFERENCES.reduceMotion,
     };
   } catch {
     return { ...DEFAULT_GAME_PREFERENCES };

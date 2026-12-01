@@ -53,7 +53,24 @@ describe('persistent game preferences', () => {
       nightMood: true,
       weather: DEFAULT_GAME_PREFERENCES.weather,
       carTuning: DEFAULT_GAME_PREFERENCES.carTuning,
+      reduceMotion: DEFAULT_GAME_PREFERENCES.reduceMotion,
     });
+  });
+
+  it('round-trips the reduce-motion accessibility toggle and rejects malformed values', () => {
+    const storage = new MemoryStorage();
+    expect(DEFAULT_GAME_PREFERENCES.reduceMotion).toBe(false);
+
+    storage.setItem(GAME_PREFERENCES_STORAGE_KEY, JSON.stringify({ reduceMotion: true }));
+    expect(readGamePreferences(storage).reduceMotion).toBe(true);
+
+    // Older records have no field: they keep the off default.
+    storage.setItem(GAME_PREFERENCES_STORAGE_KEY, JSON.stringify({ nightMood: true }));
+    expect(readGamePreferences(storage).reduceMotion).toBe(false);
+
+    // A non-boolean is rejected, not coerced.
+    storage.setItem(GAME_PREFERENCES_STORAGE_KEY, JSON.stringify({ reduceMotion: 'yes' }));
+    expect(readGamePreferences(storage).reduceMotion).toBe(false);
   });
 
   it('defaults older preference records to the night default and rejects malformed night-mood values', () => {
@@ -112,6 +129,7 @@ describe('persistent game preferences', () => {
       touchSteeringMode: 'arrows',
       touchControlScalePercent: 135,
       nightMood: true,
+      reduceMotion: true,
       weather: 'storm',
       carTuning: {
         handlingMode: 'sport',

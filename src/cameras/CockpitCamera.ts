@@ -1,5 +1,10 @@
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
-import { COCKPIT_CAMERA_CONFIG, type CockpitCameraConfig } from '../config/camera';
+import {
+  COCKPIT_CAMERA_CONFIG,
+  COCKPIT_TRAUMA_CONFIG,
+  type CockpitCameraConfig,
+} from '../config/camera';
+import { CameraTrauma } from './Trauma';
 import { clamp } from '../shared/math';
 import { smoothingFactor } from '../shared/vector';
 import { VEHICLE_CONFIG } from '../config/vehicle';
@@ -35,6 +40,8 @@ export class CockpitCamera {
   #targetLookPitch = 0;
   #elapsedSeconds = 0;
   #initialized = false;
+  /** Impact-driven shake: seated and restrained (much smaller than the chase cam). */
+  readonly #trauma = new CameraTrauma(COCKPIT_TRAUMA_CONFIG);
 
   constructor(config: CockpitCameraConfig = COCKPIT_CAMERA_CONFIG, aspect = 1) {
     this.#config = config;
@@ -57,9 +64,25 @@ export class CockpitCamera {
     this.#eyeAnchor[2] = anchor[2];
   }
 
+  /** Registers a collision impact (relative closing speed, m/s) for the shake model. */
+  addImpact(impactMps: number): void {
+    this.#trauma.addImpact(impactMps);
+  }
+
+  /** Player accessibility strength for the shake (0 fully still, 1 full). */
+  setShakeStrength(strength: number): void {
+    this.#trauma.strength = strength;
+  }
+
+  /** Current shake trauma, 0..1 (0 when settled) — for diagnostics. */
+  get shakeTrauma(): number {
+    return this.#trauma.value;
+  }
+
   /** Place the eye and lens immediately after a camera-mode switch, reset, or origin rebase. */
   snapTo(pose: VehiclePose, telemetry: VehicleTelemetry): void {
     this.#elapsedSeconds = 0;
+    this.#trauma.reset();
     this.#computeTarget(pose, telemetry, 0);
     this.#localPosition.copy(this.#anchor);
     this.#position
@@ -100,6 +123,16 @@ export class CockpitCamera {
     );
     this.camera.position.copy(this.#position);
     this.camera.quaternion.copy(this.#orientation);
+
+    // Impact shake: the seated eye jolts a little (much less than the chase cam), in its own
+    // frame so it is heading-independent and never moves the simulated pose.
+    this.#trauma.update(delta);
+    const shake = this.#trauma.offset;
+    if (shake.x !== 0 || shake.y !== 0 || this.#trauma.roll !== 0) {
+      this.camera.translateX(shake.x);
+      this.camera.translateY(shake.y);
+      this.camera.rotateZ(this.#trauma.roll);
+    }
 
     const targetFov = this.#targetFov(telemetry);
     const nextFov =

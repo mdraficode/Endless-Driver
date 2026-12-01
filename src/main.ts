@@ -563,6 +563,7 @@ async function startDrivingScene(restarting = false): Promise<void> {
       cameraMode: preferences.cameraMode,
       steeringSensitivity: preferences.steeringSensitivity,
       vehicleTuning: preferences.carTuning,
+      reduceMotion: preferences.reduceMotion,
       onDriving: (telemetry) => drivingAudio.setTelemetry(telemetry, performance.now()),
       onBoostState: (state) => {
         drivingBoostGauge?.update(state);
@@ -738,6 +739,10 @@ async function startDrivingScene(restarting = false): Promise<void> {
             // The dynamics ramp wetness/rain/overcast to the new target: a live transition,
             // never a pop, and the car is untouched through it.
             activeApplication.setWeatherPreset(value as GamePreferences['weather']);
+          }
+          if (key === 'reduceMotion' && typeof value === 'boolean') {
+            // Accessibility: live, no rebuild — the cameras just change their shake strength.
+            activeApplication.setReduceMotion(value);
           }
           return saved;
         },

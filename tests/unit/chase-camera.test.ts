@@ -373,3 +373,55 @@ describe('swipe-to-orbit framing', () => {
     expect(orbitedScreenPosition.y).toBeCloseTo(neutralScreenPosition.y, 4);
   });
 });
+
+describe('chase camera impact shake', () => {
+  function settledBaseline(): { camera: ChaseCamera; position: Vector3 } {
+    const camera = new ChaseCamera(CHASE_CAMERA_CONFIG, 1);
+    camera.setView('normal');
+    camera.snapTo(pose());
+    advance(camera, 1, pose());
+    return { camera, position: camera.camera.position.clone() };
+  }
+
+  it('punches the view on impact, then returns exactly to rest', () => {
+    const { camera, position } = settledBaseline();
+    const rest = camera.camera.position.clone();
+    expect(rest.distanceTo(position)).toBeLessThan(0.01); // settled, no shake
+
+    camera.addImpact(15); // a hard hit
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.shakeTrauma).toBeGreaterThan(0);
+    expect(camera.camera.position.distanceTo(rest)).toBeGreaterThan(0.01); // displaced
+
+    advance(camera, 1, pose()); // settle
+    expect(camera.shakeTrauma).toBe(0);
+    expect(camera.camera.position.distanceTo(rest)).toBeLessThan(0.01); // back to rest
+  });
+
+  it('stays perfectly still at zero strength even under impact', () => {
+    const { camera, position } = settledBaseline();
+    camera.setShakeStrength(0);
+    camera.addImpact(15);
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.camera.position.distanceTo(position)).toBeLessThan(1e-6); // no visible shake
+  });
+
+  it('ignores impacts below the minimum closing speed', () => {
+    const { camera, position } = settledBaseline();
+    camera.addImpact(1); // below CHASE_TRAUMA_CONFIG.minImpactMps (3)
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.shakeTrauma).toBe(0);
+    expect(camera.camera.position.distanceTo(position)).toBeLessThan(1e-6);
+  });
+
+  it('clears residual shake on snap (spawn / reset / teleport)', () => {
+    const camera = new ChaseCamera(CHASE_CAMERA_CONFIG, 1);
+    camera.setView('normal');
+    camera.snapTo(pose());
+    camera.addImpact(15);
+    camera.update(1 / 60, pose(), telemetry());
+    expect(camera.shakeTrauma).toBeGreaterThan(0);
+    camera.snapTo(pose(100, 0.6, 100));
+    expect(camera.shakeTrauma).toBe(0);
+  });
+});
