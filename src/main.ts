@@ -1,5 +1,6 @@
 import './style.css';
 import { Application, type ApplicationOptions } from './core/Application';
+import { probeRendererCapability, unsupportedGraphicsMessage } from './core/renderer-capability';
 import { readCarCollection, saveCarCollection } from './cars/carCollectionStorage';
 import { activeSpec, garageView, markChampion, select, unlock } from './cars/carCollection';
 import { CarGarage } from './ui/CarGarage';
@@ -450,6 +451,15 @@ async function startDrivingScene(restarting = false): Promise<void> {
     restarting ? 'Preparing the restart…' : 'Loading the physics engine…',
   );
   setStatus(restarting ? 'Restarting the drive…' : 'Loading physics engine…', 'info');
+
+  // Capability gate (user-level finding): the 3D scene needs WebGPU or three.js's WebGL2
+  // fallback. If neither is available, WebGPURenderer.init() stalls and the player is
+  // stranded on the loading screen with no error — so fail fast with an actionable message.
+  const capability = await probeRendererCapability();
+  if (capability.backend === 'none') {
+    reportStartupFailure(new Error(unsupportedGraphicsMessage()));
+    return;
+  }
 
   let application: Application | null = null;
   let minimap: Minimap | null = null;

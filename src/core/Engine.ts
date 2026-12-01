@@ -14,6 +14,7 @@ import {
 import { scaleBaseline } from '../environment/daylight-levels';
 import { buildPostChain, type PostEffectName } from '../shaders/post-chain';
 import { installStableShaderBufferNames } from './stable-shader-buffer-names';
+import { RENDERER_STARTUP_TIMEOUT_MS, withStartupTimeout } from './renderer-capability';
 import { DynamicResolutionController } from './DynamicResolution';
 import { supportsScenePassResolutionScale } from './RenderScalePolicy';
 import type { PrewarmView } from './settle-views';
@@ -514,7 +515,13 @@ export class Engine {
     // binding name) — kHVW6972 skipped the binding name and went black-screen (§169); the
     // lockstep unit test guards the chain.
     installStableShaderBufferNames(backend, this.#renderer);
-    await this.#renderer.init();
+    // Watchdog: if the device/backend build stalls (no usable acceleration, or a hung software
+    // backend) we reject with a clear message instead of hanging the loading screen forever.
+    await withStartupTimeout(
+      this.#renderer.init(),
+      RENDERER_STARTUP_TIMEOUT_MS,
+      'The 3D renderer took too long to start. Your browser may not have hardware acceleration enabled.',
+    );
     this.#backend = backend?.isWebGLBackend === true ? 'webgl2' : 'webgpu';
     this.#initialized = true;
   }
