@@ -1,5 +1,6 @@
 import { VEHICLE_CONFIG, type VehicleConfig } from '../config/vehicle';
 import type { PlayerCarModel } from '../config/game-preferences';
+import { isGlbPlayerCarModel } from '../vehicles/PlayerCarVisual';
 import { BLACKLIST_RIVALS } from '../config/most-wanted';
 import type { CarBody, CarSpec, CarStats } from './types';
 
@@ -139,11 +140,14 @@ export function bodyConfig(body: CarBody): VehicleConfig {
 }
 
 /**
- * Phase 16 — a non-sport body must present its authored silhouette (the in-house visual),
- * never the generic sport-coupe GLB: a coupe shape on an SUV or sedan reads as the wrong car.
- * Sport cars keep their assigned model (the premium GLB where one was chosen).
+ * Phase 19b — a roster car keeps the model it was given when that model is a GLB vehicle:
+ * the 13 Innerscene CC0 models are each built for their silhouette, so a GLB-assigned car
+ * always shows the right shape. The Phase 16 remap still guards the unassigned case: a
+ * non-sport body without a GLB presents its authored procedural silhouette, never the
+ * generic sport-coupe GLB.
  */
 function modelForBody(body: CarBody, model: PlayerCarModel): PlayerCarModel {
+  if (isGlbPlayerCarModel(model)) return model;
   return body === 'sport' ? model : 'kaminari-gt-roadster';
 }
 
@@ -220,7 +224,7 @@ const STARTERS: readonly StarterCar[] = [
     id: 'falcon-s',
     name: 'Aohara Falcon S',
     body: 'supercar',
-    model: 'generic-sport-coupe',
+    model: 'vehicle-mid-engine-hypercar-yellow',
     paint: 0xc8102e,
     stats: { topSpeed: 305, acceleration: 8.8, handling: 8.2, braking: 8.0 },
   },
@@ -228,7 +232,7 @@ const STARTERS: readonly StarterCar[] = [
     id: 'blackwood-m8',
     name: 'Blackwood M-8',
     body: 'muscle',
-    model: 'generic-sport-coupe',
+    model: 'vehicle-muscle-fastback-orange',
     paint: 0x1a1a1a,
     stats: { topSpeed: 250, acceleration: 8.4, handling: 5.5, braking: 6.0 },
   },
@@ -236,7 +240,7 @@ const STARTERS: readonly StarterCar[] = [
     id: 'meridian-4door',
     name: 'Meridian 4-Door',
     body: 'sedan',
-    model: 'generic-sport-coupe',
+    model: 'vehicle-e-performance-sedan-white',
     paint: 0x9aa0a6,
     stats: { topSpeed: 215, acceleration: 5.5, handling: 6.5, braking: 7.0 },
   },
@@ -244,20 +248,20 @@ const STARTERS: readonly StarterCar[] = [
 
 /** Which body each Blacklist rank drives, by difficulty band (rank, body, model, paint). */
 const BLACKLIST_BODIES: ReadonlyArray<readonly [number, CarBody, PlayerCarModel, number]> = [
-  [15, 'sedan', 'generic-sport-coupe', 0x8a8f98],
+  [15, 'sedan', 'vehicle-e-performance-sedan-grey', 0x8a8f98],
   [14, 'sport', 'generic-sport-coupe', 0x2f6fb0],
-  [13, 'sport', 'generic-sport-coupe', 0x7c2d12],
-  [12, 'muscle', 'generic-sport-coupe', 0x101010],
-  [11, 'sport', 'generic-sport-coupe', 0x3f6212],
-  [10, 'muscle', 'generic-sport-coupe', 0x9c1a4c],
-  [9, 'supercar', 'generic-sport-coupe', 0x14532d],
-  [8, 'sport', 'generic-sport-coupe', 0x5b6470],
-  [7, 'suv', 'generic-sport-coupe', 0xb07d2b],
-  [6, 'supercar', 'generic-sport-coupe', 0x5b21b6],
-  [5, 'muscle', 'generic-sport-coupe', 0x2d4d9c],
-  [4, 'supercar', 'generic-sport-coupe', 0x9f1d1d],
-  [3, 'suv', 'generic-sport-coupe', 0x1f6f6a],
-  [2, 'supercar', 'generic-sport-coupe', 0x6b7280],
+  [13, 'sport', 'vehicle-drift-coupe', 0x7c2d12],
+  [12, 'muscle', 'vehicle-muscle-fastback-green', 0x101010],
+  [11, 'sport', 'vehicle-rally-hatchback', 0x3f6212],
+  [10, 'muscle', 'kaminari-gt-roadster', 0x9c1a4c],
+  [9, 'supercar', 'vehicle-mid-engine-hypercar-blue', 0x14532d],
+  [8, 'sport', 'vehicle-gt-coupe-silver', 0x5b6470],
+  [7, 'suv', 'vehicle-suv', 0xb07d2b],
+  [6, 'supercar', 'vehicle-gt-endurance-racer', 0x5b21b6],
+  [5, 'muscle', 'vehicle-gt-coupe-red', 0x2d4d9c],
+  [4, 'supercar', 'kaminari-gt-roadster', 0x9f1d1d],
+  [3, 'suv', 'vehicle-pickup-truck', 0x1f6f6a],
+  [2, 'supercar', 'kaminari-gt-roadster', 0x6b7280],
   [1, 'supercar', 'kaminari-gt-roadster', 0x0e0e0e],
 ];
 

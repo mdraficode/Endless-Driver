@@ -2517,7 +2517,1021 @@
           "resolution": "512"
         }
       ]
+    },
+    {
+      "id": "vehicle-drift-coupe",
+      "kind": "model",
+      "name": "Drift Coupé (wide arches, rear wing) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/drift-coupe-with-wide-arches-and-rear-wing-generic-v2-c6227929",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/drift-coupe-with-wide-arches-and-rear-wing-generic-v2-c6227929/download"
+      },
+      "role": "Roster sport: wide-arch drift coupé.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1143388,
+        "outputBytes": 355600,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.600 m scaled to 2.7 m; track 1.852 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 16192,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10628,
+            "ratio": 0.656
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2106,
+            "ratio": 0.13
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "drift-coupe.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1143388,
+          "sha256": "7e62d0596254ce6ec1c40119e2fff96505d2236a18aa05d96f91fc9aa7820fcb"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-drift-coupe.glb",
+          "bytes": 355600,
+          "sha256": "4fca40d667d334bf93343c654aa3775fa582e34d0d9583bd8dd78222ce6808eb",
+          "format": "glb",
+          "triangles": 16192,
+          "textures": 15
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-e-performance-sedan-grey",
+      "kind": "model",
+      "name": "Electric Performance Sedan (grey) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/electric-performance-sedan-four-doors-generic-grey-v2-bb3adb5c",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/electric-performance-sedan-four-doors-generic-grey-v2-bb3adb5c/download"
+      },
+      "role": "Roster sedan: the performance sedan in grey.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1145128,
+        "outputBytes": 362776,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.960 m scaled to 2.7 m; track 1.680 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 18064,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10872,
+            "ratio": 0.602
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2077,
+            "ratio": 0.115
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "e-sedan-grey.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1145128,
+          "sha256": "55afa0c76dccb46ab1ef31290a02ef79b4c8e89c781993abb11f2ecc81bfcb67"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-e-performance-sedan-grey.glb",
+          "bytes": 362776,
+          "sha256": "1d20d564178df31dae241987757534e816986b6bb9878a4c7144653dbb933803",
+          "format": "glb",
+          "triangles": 18064,
+          "textures": 13
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-e-performance-sedan-white",
+      "kind": "model",
+      "name": "Electric Performance Sedan (white) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/electric-performance-sedan-four-doors-generic-white-v2-812a4012",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/electric-performance-sedan-four-doors-generic-white-v2-812a4012/download"
+      },
+      "role": "Roster sedan: four-door electric performance sedan.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1145140,
+        "outputBytes": 362764,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.960 m scaled to 2.7 m; track 1.680 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 18064,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10872,
+            "ratio": 0.602
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2077,
+            "ratio": 0.115
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "e-sedan-white.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1145140,
+          "sha256": "3859db49ad48d9fbf0289ffe65e9f8e3f3c925a83c8f9c36a938284c4ea4b1fe"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-e-performance-sedan-white.glb",
+          "bytes": 362764,
+          "sha256": "f8bd7b1d0a7ff76dd5779128ae1a906b6298e1b9dfa2a0f6d2d4fa9e8ecd037e",
+          "format": "glb",
+          "triangles": 18064,
+          "textures": 13
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-gt-coupe-red",
+      "kind": "model",
+      "name": "GT Coupé 2+2 (red) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/gt-coupe-2-2-front-engine-generic-red-81fc060d",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/gt-coupe-2-2-front-engine-generic-red-81fc060d/download"
+      },
+      "role": "Roster supercar: front-engine grand tourer coupé.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1076876,
+        "outputBytes": 333008,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.780 m scaled to 2.7 m; track 1.677 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 16690,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10986,
+            "ratio": 0.658
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2010,
+            "ratio": 0.12
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "gt-coupe-red.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1076876,
+          "sha256": "f87dcb16c6048de8f99337079deb970446bd64de358c933c78ac22833b2257d9"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-gt-coupe-red.glb",
+          "bytes": 333008,
+          "sha256": "4338b67974b7d4701d0322fa3878a6e65f5f5cefdb63cec743bafbe0422746bd",
+          "format": "glb",
+          "triangles": 16690,
+          "textures": 13
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-gt-coupe-silver",
+      "kind": "model",
+      "name": "GT Coupé 2+2 (silver) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/gt-coupe-2-2-front-engine-generic-silver-5c97a21d",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/gt-coupe-2-2-front-engine-generic-silver-5c97a21d/download"
+      },
+      "role": "Roster sport: the grand tourer coupé in silver.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1076900,
+        "outputBytes": 333012,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.780 m scaled to 2.7 m; track 1.677 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 16690,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10986,
+            "ratio": 0.658
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2010,
+            "ratio": 0.12
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "gt-coupe-silver.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1076900,
+          "sha256": "370cea83f1ac59c853ac1837711a9c6c32c861c8bffa5ea43f8e7ac3a60f249d"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-gt-coupe-silver.glb",
+          "bytes": 333012,
+          "sha256": "405d364a373555447a8604f8b8677120f155cbda3bf4c087f05dc61e5e3972e4",
+          "format": "glb",
+          "triangles": 16690,
+          "textures": 13
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-gt-endurance-racer",
+      "kind": "model",
+      "name": "GT Endurance Race Car (unmarked) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/gt-endurance-race-car-generic-numbers-blank-8da589c4",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/gt-endurance-race-car-generic-numbers-blank-8da589c4/download"
+      },
+      "role": "Roster supercar (rank 1): unmarked endurance racer — the boss rival.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1178756,
+        "outputBytes": 357684,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.780 m scaled to 2.7 m; track 1.831 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 16616,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 11492,
+            "ratio": 0.692
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2490,
+            "ratio": 0.15
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "gt-endurance.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1178756,
+          "sha256": "f5541000fde3cf1741073681ff3188df4832b308f7f202f27ad08c1c2bcc7ece"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-gt-endurance-racer.glb",
+          "bytes": 357684,
+          "sha256": "d246d404d08454dc5ded52a47071179eb2e4f3148b6f5d1fdc460d3bb84efd30",
+          "format": "glb",
+          "triangles": 16616,
+          "textures": 16
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-mid-engine-hypercar-blue",
+      "kind": "model",
+      "name": "Mid-Engine Hypercar (blue) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/mid-engine-hypercar-with-active-rear-wing-generic-blue-53327d5d",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/mid-engine-hypercar-with-active-rear-wing-generic-blue-53327d5d/download"
+      },
+      "role": "Roster supercar: the hypercar in its blue finish.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1099072,
+        "outputBytes": 350208,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.700 m scaled to 2.7 m; track 1.833 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 15621,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10908,
+            "ratio": 0.698
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2056,
+            "ratio": 0.132
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "hypercar-blue.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1099072,
+          "sha256": "22d686b2112626e236d7e13579a4ea2d4c50dae420a71a9dedc0d4f1d8aaddd7"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-mid-engine-hypercar-blue.glb",
+          "bytes": 350208,
+          "sha256": "c607fd8a45c7d3bef65f312374e8d0b6ea2b460a9ec315834f4764d3cede8711",
+          "format": "glb",
+          "triangles": 15621,
+          "textures": 14
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-mid-engine-hypercar-yellow",
+      "kind": "model",
+      "name": "Mid-Engine Hypercar (yellow) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/mid-engine-hypercar-with-active-rear-wing-generic-yellow-c93a2f35",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/mid-engine-hypercar-with-active-rear-wing-generic-yellow-c93a2f35/download"
+      },
+      "role": "Roster supercar: mid-engine hypercar silhouette with active rear wing.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1099092,
+        "outputBytes": 350212,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.700 m scaled to 2.7 m; track 1.833 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 15621,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10908,
+            "ratio": 0.698
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2056,
+            "ratio": 0.132
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "hypercar-yellow.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1099092,
+          "sha256": "1867b4f67d4cfdbfb220eadaf3b50d0d3f24d4b300856cb1726f3f6b3a3ad493"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-mid-engine-hypercar-yellow.glb",
+          "bytes": 350212,
+          "sha256": "c819f2689f91ee856c8c5d47ba9741ef09ee997697063426c9b58b3d68366737",
+          "format": "glb",
+          "triangles": 15621,
+          "textures": 14
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-muscle-fastback-green",
+      "kind": "model",
+      "name": "1960s-style Muscle Fastback (green) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/1960s-style-muscle-car-fastback-generic-green-bc5773c0",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/1960s-style-muscle-car-fastback-generic-green-bc5773c0/download"
+      },
+      "role": "Roster muscle: the fastback in its green finish.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1122544,
+        "outputBytes": 414568,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.750 m scaled to 2.7 m; track 1.595 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 17186,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10935,
+            "ratio": 0.636
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2230,
+            "ratio": 0.13
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "muscle-green.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1122544,
+          "sha256": "32b017ccfc28b8f18471288ca0c5261b27ac547190daf3bcd00f4cfc37eae14a"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-muscle-fastback-green.glb",
+          "bytes": 414568,
+          "sha256": "fcba0089d70210a55ab1086c214f1fc8612bcc8a500a3b483794fde1f7f45174",
+          "format": "glb",
+          "triangles": 17186,
+          "textures": 14
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-muscle-fastback-orange",
+      "kind": "model",
+      "name": "1960s-style Muscle Fastback (orange) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/1960s-style-muscle-car-fastback-generic-orange-249a56e6",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/1960s-style-muscle-car-fastback-generic-orange-249a56e6/download"
+      },
+      "role": "Roster muscle: long-hood fastback.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1122548,
+        "outputBytes": 354588,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.750 m scaled to 2.7 m; track 1.595 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 17186,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10935,
+            "ratio": 0.636
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2230,
+            "ratio": 0.13
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "muscle-orange.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1122548,
+          "sha256": "4259799d309b803c416444f6514a769189b3288a37775620054d55a44c5958bb"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-muscle-fastback-orange.glb",
+          "bytes": 354588,
+          "sha256": "0b33050023779fa56fcf81dea5937127fb9157a9b17585fb3eb7ccafdea7a7e7",
+          "format": "glb",
+          "triangles": 17186,
+          "textures": 14
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-pickup-truck",
+      "kind": "model",
+      "name": "Pickup Truck — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/pickup-truck-da45aa3f",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/pickup-truck-da45aa3f/download"
+      },
+      "role": "Roster work truck: crew-cab pickup.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 806552,
+        "outputBytes": 158952,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 3.200 m scaled to 2.7 m; track 1.786 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "Flat-colour materials only (no textures)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 18972,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 11352,
+            "ratio": 0.598
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 3109,
+            "ratio": 0.164
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "pickup.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 806552,
+          "sha256": "7b308573a285f95935cff99577c74d2640caa9c481a36cf0a7092d391375f226"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-pickup-truck.glb",
+          "bytes": 158952,
+          "sha256": "31b867ff64fbe17dcb2087b2c28d2ad895b7782a3be3371b4966654a6ab1043e",
+          "format": "glb",
+          "triangles": 18972,
+          "textures": 0
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression"],
+        "hasTextures": false,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-rally-hatchback",
+      "kind": "model",
+      "name": "Rally Hatchback (roof vent, mud flaps) — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/rally-hatchback-with-roof-vent-and-mud-flaps-generic-7ae07fc8",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/rally-hatchback-with-roof-vent-and-mud-flaps-generic-7ae07fc8/download"
+      },
+      "role": "Roster sport: rally hatchback.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 1233768,
+        "outputBytes": 377364,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.550 m scaled to 2.7 m; track 1.737 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 17924,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 11072,
+            "ratio": 0.618
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2316,
+            "ratio": 0.129
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "rally-hatchback.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 1233768,
+          "sha256": "69e46d73dfe3b4e4c32b545280cb2aa5288552b1ef71f8468b48b65ecae3f7ac"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-rally-hatchback.glb",
+          "bytes": 377364,
+          "sha256": "1354e0b01c2e0ca57abc25cd4507786d5c2735c369de181bb8629b3b017dac59",
+          "format": "glb",
+          "triangles": 17924,
+          "textures": 16
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression", "KHR_texture_basisu"],
+        "hasTextures": true,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
+      "id": "vehicle-suv",
+      "kind": "model",
+      "name": "SUV — Innerscene",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/suv-dc972cab",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/suv-dc972cab/download"
+      },
+      "role": "Roster SUV: family SUV.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 638564,
+        "outputBytes": 140052,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.800 m scaled to 2.7 m; track 1.746 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "Flat-colour materials only (no textures)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 16484,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 9028,
+            "ratio": 0.548
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 3000,
+            "ratio": 0.182
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "suv.glb",
+          "provenance": "Innerscene CC0 vehicle library (original model, public domain dedication)",
+          "bytes": 638564,
+          "sha256": "e6a2b224460aeffec6fe87d549251ccb68f8febc19fa80465a39735ed342fd9c"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-suv.glb",
+          "bytes": 140052,
+          "sha256": "0bed10ed3b715f414dfc20abbdb421eb7d082d0c7e1a6d663215a2fd3dfe928f",
+          "format": "glb",
+          "triangles": 16484,
+          "textures": 0
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression"],
+        "hasTextures": false,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
     }
   ],
-  "updated": "2026-10-30"
+  "updated": "2026-12-01"
 }

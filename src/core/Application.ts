@@ -51,7 +51,7 @@ import {
 import { getStartupNetworkStats } from './startup-network';
 import type { ProgramInventory } from './program-inventory';
 import type { LoadingProgress } from '../ui/LoadingScreen';
-import { PLAYER_HERO_CAR_ASSET_ID } from '../vehicles/PlayerCarVisual';
+import { PLAYER_HERO_CAR_ASSET_ID, isGlbPlayerCarModel } from '../vehicles/PlayerCarVisual';
 import { Car } from '../vehicles/Car';
 import { CarEffects } from '../vehicles/CarEffects';
 import { NitroBoost, type NitroBoostState } from '../vehicles/NitroBoost';
@@ -997,7 +997,7 @@ export class Application {
   async setPlayerCarModel(model: PlayerCarModel): Promise<boolean> {
     if (this.#disposed) return false;
     if (this.#carVisual.model === model) {
-      return model === 'generic-sport-coupe' ? this.#loadCarModel(this.#carVisual) : true;
+      return isGlbPlayerCarModel(model) ? this.#loadCarModel(this.#carVisual) : true;
     }
 
     const pose = this.#car.getInterpolatedPose(this.#physics.interpolationAlpha);
@@ -1027,7 +1027,7 @@ export class Application {
       this.#cockpitCamera.snapTo(pose, this.#car.telemetry);
     }
 
-    return model === 'generic-sport-coupe' ? this.#loadCarModel(next) : true;
+    return isGlbPlayerCarModel(model) ? this.#loadCarModel(next) : true;
   }
 
   get isRunning(): boolean {
@@ -1124,7 +1124,7 @@ export class Application {
       // bounded spike under a label that says what it is doing. On a very slow connection the
       // budget expires and the roadster is revealed as the fail-soft car; the parse then runs
       // on arrival and the model swaps in over the first seconds, as before.
-      if (this.#carVisual.model === 'generic-sport-coupe') {
+      if (isGlbPlayerCarModel(this.#carVisual.model)) {
         const heroReady = await this.#awaitWarmupProgress(
           this.#loadCarModel(this.#carVisual),
           HERO_CAR_READY_TIMEOUT_MS,
@@ -2434,7 +2434,7 @@ export class Application {
   }
 
   #loadCarModel(visual: PlayerCarVisual): Promise<boolean> {
-    if (this.#disposed || visual !== this.#carVisual || visual.model !== 'generic-sport-coupe') {
+    if (this.#disposed || visual !== this.#carVisual || !isGlbPlayerCarModel(visual.model)) {
       return Promise.resolve(false);
     }
     if (visual.isHeroModelLoaded) return Promise.resolve(true);

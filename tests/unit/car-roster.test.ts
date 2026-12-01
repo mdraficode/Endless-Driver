@@ -79,15 +79,44 @@ describe('Phase 14 — car roster', () => {
     }
   });
 
-  it('non-sport cars present their authored silhouette, not the sport-coupe GLB (Phase 16)', () => {
+  it('GLB-assigned cars keep their model; unassigned non-sport cars keep the authored silhouette', () => {
     for (const car of CAR_ROSTER) {
-      if (car.body === 'sport') continue;
-      expect(car.model).toBe('kaminari-gt-roadster');
+      if (car.model.startsWith('vehicle-') || car.model === 'generic-sport-coupe') continue;
+      if (car.body !== 'sport') {
+        expect(car.model).toBe('kaminari-gt-roadster');
+      }
     }
     // Every body archetype is genuinely drivable by the player.
     const seen = new Set(CAR_ROSTER.map((c) => c.body));
     for (const body of ['sport', 'muscle', 'supercar', 'sedan', 'suv'] as const) {
       expect(seen.has(body)).toBe(true);
+    }
+  });
+
+  it('all 13 Innerscene CC0 vehicles are each rostered exactly once, on a fitting body (Phase 19b)', () => {
+    const glbModels = CAR_ROSTER.map((c) => c.model).filter((m) => m.startsWith('vehicle-'));
+    const distinct = new Set(glbModels);
+    expect(distinct.size).toBe(13);
+    // A GLB model is only ever assigned where its silhouette fits its body.
+    const bodyForModel: Record<string, CarBody> = {
+      'vehicle-mid-engine-hypercar-yellow': 'supercar',
+      'vehicle-mid-engine-hypercar-blue': 'supercar',
+      'vehicle-gt-endurance-racer': 'supercar',
+      'vehicle-gt-coupe-red': 'muscle',
+      'vehicle-gt-coupe-silver': 'sport',
+      'vehicle-muscle-fastback-orange': 'muscle',
+      'vehicle-muscle-fastback-green': 'muscle',
+      'vehicle-drift-coupe': 'sport',
+      'vehicle-rally-hatchback': 'sport',
+      'vehicle-e-performance-sedan-white': 'sedan',
+      'vehicle-e-performance-sedan-grey': 'sedan',
+      'vehicle-suv': 'suv',
+      'vehicle-pickup-truck': 'suv',
+    };
+    for (const [model, body] of Object.entries(bodyForModel)) {
+      const car = CAR_ROSTER.find((c) => c.model === model);
+      expect(car, `roster car for ${model}`).not.toBeUndefined();
+      expect(car!.body).toBe(body);
     }
   });
 

@@ -78,5 +78,31 @@ Each entry is listed under its own licence. CC0 assets require no attribution, b
   - file: `assets/textures/snow_01_1k_diff_1k.jpg`, `assets/textures/snow_01_1k_nor_gl_1k.jpg`, `assets/textures/snow_01_1k_rough_1k.jpg`, `assets/textures/snow_01_1k_arm_1k.jpg`, `assets/textures/snow_01_1k_disp_1k.jpg`
 - **Snow 01 — 512px PBR set** — Rob Tuytel — [source](https://polyhaven.com/a/snow_01) — CC0-1.0
   - file: `assets/textures/snow_01_512_diff_512.jpg`, `assets/textures/snow_01_512_nor_gl_512.jpg`, `assets/textures/snow_01_512_rough_512.jpg`, `assets/textures/snow_01_512_arm_512.jpg`, `assets/textures/snow_01_512_disp_512.jpg`
+- **Drift Coupé (wide arches, rear wing) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/drift-coupe-with-wide-arches-and-rear-wing-generic-v2-c6227929) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-drift-coupe.glb`
+- **Electric Performance Sedan (grey) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/electric-performance-sedan-four-doors-generic-grey-v2-bb3adb5c) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-e-performance-sedan-grey.glb`
+- **Electric Performance Sedan (white) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/electric-performance-sedan-four-doors-generic-white-v2-812a4012) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-e-performance-sedan-white.glb`
+- **GT Coupé 2+2 (red) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/gt-coupe-2-2-front-engine-generic-red-81fc060d) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-gt-coupe-red.glb`
+- **GT Coupé 2+2 (silver) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/gt-coupe-2-2-front-engine-generic-silver-5c97a21d) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-gt-coupe-silver.glb`
+- **GT Endurance Race Car (unmarked) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/gt-endurance-race-car-generic-numbers-blank-8da589c4) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-gt-endurance-racer.glb`
+- **Mid-Engine Hypercar (blue) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/mid-engine-hypercar-with-active-rear-wing-generic-blue-53327d5d) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-mid-engine-hypercar-blue.glb`
+- **Mid-Engine Hypercar (yellow) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/mid-engine-hypercar-with-active-rear-wing-generic-yellow-c93a2f35) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-mid-engine-hypercar-yellow.glb`
+- **1960s-style Muscle Fastback (green) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/1960s-style-muscle-car-fastback-generic-green-bc5773c0) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-muscle-fastback-green.glb`
+- **1960s-style Muscle Fastback (orange) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/1960s-style-muscle-car-fastback-generic-orange-249a56e6) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-muscle-fastback-orange.glb`
+- **Pickup Truck — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/pickup-truck-da45aa3f) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-pickup-truck.glb`
+- **Rally Hatchback (roof vent, mud flaps) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/rally-hatchback-with-roof-vent-and-mud-flaps-generic-7ae07fc8) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-rally-hatchback.glb`
+- **SUV — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/suv-dc972cab) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/vehicle-suv.glb`
 
 `retrieved`, source hashes, and runtime SHA-256 values are recorded in `public/assets/manifest.json`.

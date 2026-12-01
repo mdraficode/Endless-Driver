@@ -284,10 +284,15 @@ async function verifyModel(label, asset) {
       `${label}: ${file.path} does not declare ${extension}, which its manifest entry promises`,
     );
   }
-  require_(
-    used.includes('KHR_texture_basisu'),
-    `${label}: ${file.path} does not declare KHR_texture_basisu`,
-  );
+  // A model that carries no textures at all (flat-colour props, e.g. the untextured Innerscene
+  // SUV/pickup) legitimately declares no KHR_texture_basisu; the manifest says so with
+  // verification.hasTextures = false. Anything with images must be KTX2.
+  if (asset.verification?.hasTextures !== false) {
+    require_(
+      used.includes('KHR_texture_basisu'),
+      `${label}: ${file.path} does not declare KHR_texture_basisu`,
+    );
+  }
   for (const image of json.images ?? []) {
     require_(
       image.mimeType === 'image/ktx2',

@@ -28,6 +28,39 @@ import {
 
 export const PLAYER_HERO_CAR_ASSET_ID = 'hero-car-mmc-generic-sport-coupe';
 
+/**
+ * Phase 19b — the player-car model ids that resolve to a compressed GLB in the manifest:
+ * the hero coupé, plus the 13 Innerscene CC0 vehicles, whose player-car model ids are their
+ * manifest asset ids verbatim. Everything else ('kaminari-gt-roadster') is the authored
+ * procedural silhouette.
+ */
+export const GLB_PLAYER_CAR_MODELS: ReadonlySet<PlayerCarModel> = new Set<PlayerCarModel>([
+  'generic-sport-coupe',
+  'vehicle-mid-engine-hypercar-yellow',
+  'vehicle-mid-engine-hypercar-blue',
+  'vehicle-gt-coupe-red',
+  'vehicle-gt-coupe-silver',
+  'vehicle-muscle-fastback-orange',
+  'vehicle-muscle-fastback-green',
+  'vehicle-drift-coupe',
+  'vehicle-rally-hatchback',
+  'vehicle-e-performance-sedan-white',
+  'vehicle-e-performance-sedan-grey',
+  'vehicle-gt-endurance-racer',
+  'vehicle-suv',
+  'vehicle-pickup-truck',
+]);
+
+/** True when the model loads a GLB (false for the authored procedural silhouettes). */
+export function isGlbPlayerCarModel(model: PlayerCarModel): boolean {
+  return GLB_PLAYER_CAR_MODELS.has(model);
+}
+
+/** The manifest asset id behind a GLB model (only the hero uses a separate id). */
+function assetIdForModel(model: PlayerCarModel): string {
+  return model === 'generic-sport-coupe' ? PLAYER_HERO_CAR_ASSET_ID : model;
+}
+
 const REAR_LAMP_MATERIAL_NAMES = new Set(['Glass - Red', 'Glass - Red - Rough']);
 
 const WHEEL_BINDINGS = [
@@ -96,7 +129,7 @@ export class PlayerCarVisual {
     // The damage overlay rides the chassis that carries the physics pose (same
     // reparenting contract as the headlight rig when the hero model loads).
     this.#fallback.root.add(this.#damageLayer.root);
-    if (selectedModel === 'generic-sport-coupe' && options?.revealFallback !== true) {
+    if (isGlbPlayerCarModel(selectedModel) && options?.revealFallback !== true) {
       this.#fallback.root.visible = false;
     }
   }
@@ -139,8 +172,16 @@ export class PlayerCarVisual {
     }
   }
 
-  /** Model-specific seat point: the hero uses its measured left-hand steering-wheel position. */
+  /** Phase 19b — per-model cockpit seat, measured once the GLB is in (non-hero: behind the RHD steering pivot). */
+  #cockpitEyeAnchor: readonly [number, number, number] | null = null;
+
+  /**
+   * Model-specific seat point: the hero keeps its measured anchor; the CC0 vehicles derive the
+   * eye from their steering-wheel pivot (all share the builder's chassis convention); the
+   * procedural silhouettes use the fallback anchor.
+   */
   get cockpitEyeAnchor(): readonly [number, number, number] {
+    if (this.#cockpitEyeAnchor !== null) return this.#cockpitEyeAnchor;
     return this.#selectedModel === 'generic-sport-coupe' && this.#loaded !== null
       ? COCKPIT_CAMERA_CONFIG.eyeAnchor
       : FALLBACK_COCKPIT_EYE_ANCHOR;
@@ -151,14 +192,14 @@ export class PlayerCarVisual {
    * the authored roadster stays visible, and no unverified or partially bound model replaces it.
    */
   async load(renderer: object): Promise<boolean> {
-    if (this.#selectedModel === 'kaminari-gt-roadster') return false;
+    if (!isGlbPlayerCarModel(this.#selectedModel)) return false;
     if (this.#loaded !== null) return true;
     if (this.#loadAttempted) return false;
     this.#loadAttempted = true;
 
     let model: LoadedModel | null = null;
     try {
-      model = await loadModelAsset({ renderer, assetId: PLAYER_HERO_CAR_ASSET_ID });
+      model = await loadModelAsset({ renderer, assetId: assetIdForModel(this.#selectedModel) });
       if (model === null) {
         // No verified asset: the roadster becomes the car of record.
         this.revealFallback();
@@ -180,6 +221,18 @@ export class PlayerCarVisual {
       this.#lodNodes = lodNodes;
       this.#brakeLampMaterials = brakeLampMaterials;
       this.#headlampMaterials = headlampMaterials;
+      if (this.#selectedModel !== 'generic-sport-coupe') {
+        const wheel = lodNodes[0]?.steeringWheel;
+        if (wheel) {
+          // Every CC0 vehicle shares the builder's chassis convention (RHD steering pivot at
+          // [0.2, 0.45, -0.8]), so the eye sits a little behind and above the wheel.
+          this.#cockpitEyeAnchor = [
+            wheel.position.x,
+            wheel.position.y + 0.17,
+            wheel.position.z + 0.28,
+          ];
+        }
+      }
       if (this.#lastPose !== null) this.sync(this.#lastPose);
       this.root.remove(this.#fallback.root);
       this.#fallback.dispose();
@@ -202,6 +255,7 @@ export class PlayerCarVisual {
           this.#lodNodes = [];
           this.#brakeLampMaterials = [];
           this.#headlampMaterials = [];
+          this.#cockpitEyeAnchor = null;
         }
         model.dispose();
       }

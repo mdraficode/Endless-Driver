@@ -9,7 +9,22 @@ import {
 
 export type GraphicsTierPreference = 'auto' | TierId;
 export type TrafficIntensity = 'off' | 'light' | 'standard' | 'busy';
-export type PlayerCarModel = 'generic-sport-coupe' | 'kaminari-gt-roadster';
+export type PlayerCarModel =
+  | 'generic-sport-coupe'
+  | 'kaminari-gt-roadster'
+  | 'vehicle-mid-engine-hypercar-yellow'
+  | 'vehicle-mid-engine-hypercar-blue'
+  | 'vehicle-gt-coupe-red'
+  | 'vehicle-gt-coupe-silver'
+  | 'vehicle-muscle-fastback-orange'
+  | 'vehicle-muscle-fastback-green'
+  | 'vehicle-drift-coupe'
+  | 'vehicle-rally-hatchback'
+  | 'vehicle-e-performance-sedan-white'
+  | 'vehicle-e-performance-sedan-grey'
+  | 'vehicle-gt-endurance-racer'
+  | 'vehicle-suv'
+  | 'vehicle-pickup-truck';
 export type SteeringSensitivity = 'relaxed' | 'standard' | 'responsive';
 export type TouchSteeringMode = 'wheel' | 'arrows';
 /** The named weather condition (Phase 8 settings slice); structurally the runtime WeatherPreset. */
@@ -70,7 +85,23 @@ export const DEFAULT_GAME_PREFERENCES: Readonly<GamePreferences> = {
 };
 
 const TRAFFIC_INTENSITIES: readonly TrafficIntensity[] = ['off', 'light', 'standard', 'busy'];
-const CAR_MODELS: readonly PlayerCarModel[] = ['generic-sport-coupe', 'kaminari-gt-roadster'];
+const CAR_MODELS: readonly PlayerCarModel[] = [
+  'generic-sport-coupe',
+  'kaminari-gt-roadster',
+  'vehicle-mid-engine-hypercar-yellow',
+  'vehicle-mid-engine-hypercar-blue',
+  'vehicle-gt-coupe-red',
+  'vehicle-gt-coupe-silver',
+  'vehicle-muscle-fastback-orange',
+  'vehicle-muscle-fastback-green',
+  'vehicle-drift-coupe',
+  'vehicle-rally-hatchback',
+  'vehicle-e-performance-sedan-white',
+  'vehicle-e-performance-sedan-grey',
+  'vehicle-gt-endurance-racer',
+  'vehicle-suv',
+  'vehicle-pickup-truck',
+];
 const CAMERA_MODES: readonly CameraMode[] = ['chase', 'cockpit', 'orbit'];
 const STEERING_SENSITIVITIES: readonly SteeringSensitivity[] = [
   'relaxed',
