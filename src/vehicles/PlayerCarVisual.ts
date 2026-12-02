@@ -49,6 +49,7 @@ export const GLB_PLAYER_CAR_MODELS: ReadonlySet<PlayerCarModel> = new Set<Player
   'vehicle-gt-endurance-racer',
   'vehicle-suv',
   'vehicle-pickup-truck',
+  'vehicle-atelier-gt-coupe',
 ]);
 
 /** True when the model loads a GLB (false for the authored procedural silhouettes). */

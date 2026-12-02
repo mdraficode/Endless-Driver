@@ -62,6 +62,22 @@ const STEERING_POSITION = [0.2, 0.45, -0.8];
 /** The 13 vehicles in the Phase 19a roster, hash-pinned to the exact downloaded bytes. */
 const VEHICLES = [
   {
+    // Phase 20 — first Blender-authored vehicle (parametric bpy source, committed).
+    id: 'vehicle-atelier-gt-coupe',
+    name: 'Atelier GT Coupé (red) — Blender',
+    file: 'atelier-gt-coupe-source.glb',
+    slug: 'atelier-gt-coupe',
+    sourceUrl:
+      'https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/author-gt-coupe.py',
+    creator: 'Endless Driver atelier',
+    licence: 'CC0-1.0',
+    provenance:
+      'Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py (public domain dedication)',
+    bytes: 889816,
+    sha256: '8cca2dec355c50cff857b43fea8109f407de5155a15fab9cd2bea232e8774783',
+    role: 'Roster sport: the first Blender-authored silhouette — long-hood GT coupé in deep red.',
+  },
+  {
     id: 'vehicle-mid-engine-hypercar-yellow',
     name: 'Mid-Engine Hypercar (yellow) — Innerscene',
     file: 'hypercar-yellow.glb',
@@ -1161,11 +1177,11 @@ function buildManifestEntry(result) {
     assetClass: 'hero',
     source: {
       url: entry.sourceUrl,
-      creator: 'Innerscene',
-      licence: LICENCE,
-      licenceUrl: LICENCE_URL,
+      creator: entry.creator ?? 'Innerscene',
+      licence: entry.licence ?? LICENCE,
+      licenceUrl: entry.licenceUrl ?? LICENCE_URL,
       retrieved: RETRIEVAL_DATE,
-      pinnedUrl: `https://www.innerscene.com/api/library/${entry.slug}/download`,
+      pinnedUrl: entry.pinnedUrl ?? `https://www.innerscene.com/api/library/${entry.slug}/download`,
     },
     role: entry.role,
     pipeline: {
@@ -1193,7 +1209,9 @@ function buildManifestEntry(result) {
     sourceFiles: [
       {
         path: entry.file,
-        provenance: 'Innerscene CC0 vehicle library (original model, public domain dedication)',
+        provenance:
+          entry.provenance ??
+          'Innerscene CC0 vehicle library (original model, public domain dedication)',
         bytes: entry.bytes,
         sha256: entry.sha256,
       },

@@ -13,10 +13,10 @@ import {
 import type { CarBody } from '../../src/cars/types';
 
 describe('Phase 14 — car roster', () => {
-  it('has four starters and fifteen Blacklist cars (19 total)', () => {
-    expect(STARTER_CAR_IDS).toHaveLength(4);
+  it('has five starters and fifteen Blacklist cars (20 total)', () => {
+    expect(STARTER_CAR_IDS).toHaveLength(5);
     expect(BLACKLIST_CARS).toHaveLength(15);
-    expect(CAR_ROSTER).toHaveLength(19);
+    expect(CAR_ROSTER).toHaveLength(20);
   });
 
   it("every Blacklist car id matches its rival's reserved pinkSlipCar (mw-car-<rank>)", () => {
@@ -93,12 +93,13 @@ describe('Phase 14 — car roster', () => {
     }
   });
 
-  it('all 13 Innerscene CC0 vehicles are each rostered exactly once, on a fitting body (Phase 19b)', () => {
+  it('all 14 GLB vehicles (13 Innerscene CC0 + 1 Blender-authored) are each rostered exactly once, on a fitting body (Phase 19b/20)', () => {
     const glbModels = CAR_ROSTER.map((c) => c.model).filter((m) => m.startsWith('vehicle-'));
     const distinct = new Set(glbModels);
-    expect(distinct.size).toBe(13);
+    expect(distinct.size).toBe(14);
     // A GLB model is only ever assigned where its silhouette fits its body.
     const bodyForModel: Record<string, CarBody> = {
+      'vehicle-atelier-gt-coupe': 'sport',
       'vehicle-mid-engine-hypercar-yellow': 'supercar',
       'vehicle-mid-engine-hypercar-blue': 'supercar',
       'vehicle-gt-endurance-racer': 'supercar',

@@ -3344,6 +3344,84 @@
       ]
     },
     {
+      "id": "vehicle-atelier-gt-coupe",
+      "kind": "model",
+      "name": "Atelier GT Coupé (red) — Blender",
+      "assetClass": "hero",
+      "source": {
+        "url": "https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/author-gt-coupe.py",
+        "creator": "Endless Driver atelier",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/atelier-gt-coupe/download"
+      },
+      "role": "Roster sport: the first Blender-authored silhouette — long-hood GT coupé in deep red.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 889816,
+        "outputBytes": 347064,
+        "reductions": [
+          "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
+          "Source wheelbase 2.700 m scaled to 2.7 m; track 1.560 m to 1.56 m; tyres to the 0.34 m physics radius",
+          "Wheel assemblies split from the body into per-wheel pivot/spinner nodes (nearest-wheel-centre)",
+          "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
+          "Texture resize cap 1024px",
+          "EXT_meshopt_compression (high)",
+          "Flat-colour materials only (no textures)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 34948,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 25112,
+            "ratio": 0.719
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 9696,
+            "ratio": 0.277
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "atelier-gt-coupe-source.glb",
+          "provenance": "Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py (public domain dedication)",
+          "bytes": 889816,
+          "sha256": "8cca2dec355c50cff857b43fea8109f407de5155a15fab9cd2bea232e8774783"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/vehicle-atelier-gt-coupe.glb",
+          "bytes": 347064,
+          "sha256": "84e94d7192424e3c14f68addb1370c2caa615932a3e21f8fe8c01c16e8002e71",
+          "format": "glb",
+          "triangles": 34948,
+          "textures": 0
+        }
+      ],
+      "verification": {
+        "extensionsUsed": ["EXT_meshopt_compression"],
+        "hasTextures": false,
+        "wheelAlignment": {
+          "frontZ": -1.35,
+          "rearZ": 1.35,
+          "halfTrack": 0.78,
+          "wheelCentreY": -0.37
+        }
+      }
+    },
+    {
       "id": "vehicle-drift-coupe",
       "kind": "model",
       "name": "Drift Coupé (wide arches, rear wing) — Innerscene",

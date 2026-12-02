@@ -79,7 +79,7 @@ const nodeRenderer = {
 } as unknown as object;
 
 describe('Phase 19b — GLB vehicles through the full runtime pipeline', () => {
-  for (const id of ['vehicle-suv', 'vehicle-pickup-truck'] as const) {
+  for (const id of ['vehicle-suv', 'vehicle-pickup-truck', 'vehicle-atelier-gt-coupe'] as const) {
     it(`${id}: manifest → fetch → meshopt decode → LOD → wheel/steering/lamp binding`, async () => {
       const { loadModelAsset } = await import('../../src/assets/ModelAsset');
       const { PlayerCarVisual } = await import('../../src/vehicles/PlayerCarVisual');

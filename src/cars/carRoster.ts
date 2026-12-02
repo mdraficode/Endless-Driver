@@ -244,6 +244,14 @@ const STARTERS: readonly StarterCar[] = [
     paint: 0x9aa0a6,
     stats: { topSpeed: 215, acceleration: 5.5, handling: 6.5, braking: 7.0 },
   },
+  {
+    id: 'atelier-gt',
+    name: 'Atelier GT',
+    body: 'sport',
+    model: 'vehicle-atelier-gt-coupe',
+    paint: 0x8c1114,
+    stats: { topSpeed: 285, acceleration: 8.0, handling: 7.8, braking: 7.6 },
+  },
 ];
 
 /** Which body each Blacklist rank drives, by difficulty band (rank, body, model, paint). */

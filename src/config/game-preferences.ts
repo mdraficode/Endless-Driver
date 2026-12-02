@@ -24,7 +24,8 @@ export type PlayerCarModel =
   | 'vehicle-e-performance-sedan-grey'
   | 'vehicle-gt-endurance-racer'
   | 'vehicle-suv'
-  | 'vehicle-pickup-truck';
+  | 'vehicle-pickup-truck'
+  | 'vehicle-atelier-gt-coupe';
 export type SteeringSensitivity = 'relaxed' | 'standard' | 'responsive';
 export type TouchSteeringMode = 'wheel' | 'arrows';
 /** The named weather condition (Phase 8 settings slice); structurally the runtime WeatherPreset. */
@@ -101,6 +102,7 @@ const CAR_MODELS: readonly PlayerCarModel[] = [
   'vehicle-gt-endurance-racer',
   'vehicle-suv',
   'vehicle-pickup-truck',
+  'vehicle-atelier-gt-coupe',
 ];
 const CAMERA_MODES: readonly CameraMode[] = ['chase', 'cockpit', 'orbit'];
 const STEERING_SENSITIVITIES: readonly SteeringSensitivity[] = [
