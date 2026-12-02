@@ -35,6 +35,9 @@ import { collideCarWithStaticBoxes, type StaticBuildingBox } from './static-buil
 import type { TierId } from '../config/tiers';
 import type { TownCarProbe, TownHit } from './town';
 import type { MassingCitySpec, MassingPlot } from './city-content';
+import { assignMassingPlotModels, regionSeedFromId } from './world-model-plots';
+import type { PlotModelAssignment } from './world-model-plots';
+import { WorldModelRig, type WorldModelLibrary } from './world-model-rig';
 import {
   LIGHT_POOL_GROUND_LIFT,
   buildLightPools,
@@ -178,6 +181,11 @@ export class MassingCityWorld {
   #disposed = false;
   #clutterCount = 0;
   #neonSignCount = 0;
+  /** Phase 19c: the GLB plot upgrades (deterministic per region seed; see world-model-plots). */
+  #plotModelAssignments: readonly PlotModelAssignment[] = [];
+  #plotFacades: InstancedMesh | null = null;
+  #plotRoofs: InstancedMesh | null = null;
+  #modelRig = new WorldModelRig(this.root);
   /** Night-rain light pools under the street lamps (Phase 10.5 pass C). */
   #lightPools: LightPoolHandle | null = null;
   /** Live weather wetness (the pools fade in as the roads wet up). */
@@ -208,6 +216,12 @@ export class MassingCityWorld {
     this.#nightGain = options.nightGain;
     this.root.name = `massing-city-${spec.regionId}`;
     this.root.position.set(spec.x, options.baseY + 0.57, spec.z);
+    // Phase 19c: which plots upgrade to GLB models — decided before the first draw so the
+    // assignment never depends on load timing (the procedural boxes are the standing fallback).
+    this.#plotModelAssignments = assignMassingPlotModels(
+      regionSeedFromId(spec.regionId),
+      spec.plots,
+    );
     this.#build(options.nightGain, options.clutter);
   }
 
@@ -230,6 +244,65 @@ export class MassingCityWorld {
     );
   }
 
+  /**
+   * Phase 19c: adopt the loaded world-model library. Each assigned plot's procedural facade +
+   * roof instances are scaled to zero and the GLB stands in on the same lot (base-centre on the
+   * lot centre, yaw to the street, scale from the assignment). Plots whose model has not loaded
+   * keep their boxes; call again once more templates exist. Returns the number of adopted plots.
+   */
+  adoptWorldModels(library: WorldModelLibrary): number {
+    if (this.#disposed) return 0;
+    let adopted = 0;
+    const transform = new Object3D();
+    for (const assignment of this.#plotModelAssignments) {
+      const plot = this.#spec.plots[assignment.plotIndex];
+      if (plot === undefined) continue;
+      const template = library.template(assignment.modelId);
+      if (template === null) continue;
+      // Hide the procedural box (facade + roof slab) for this plot.
+      if (this.#plotFacades !== null && this.#plotRoofs !== null) {
+        transform.position.set(0, 0, 0);
+        transform.quaternion.identity();
+        transform.scale.setScalar(0);
+        transform.updateMatrix();
+        this.#plotFacades.setMatrixAt(assignment.plotIndex, transform.matrix);
+        this.#plotRoofs.setMatrixAt(assignment.plotIndex, transform.matrix);
+        this.#plotFacades.instanceMatrix.needsUpdate = true;
+        this.#plotRoofs.instanceMatrix.needsUpdate = true;
+      }
+      // The plot spot marks the building FRONT (set back from the curb); the lot centre sits
+      // half a depth further in — the same centre the procedural box used.
+      const backX = Math.sin(plot.yaw) * (plot.depthMeters / 2);
+      const backZ = Math.cos(plot.yaw) * (plot.depthMeters / 2);
+      const cx = plot.x + backX;
+      const cz = plot.z + backZ;
+      const spawned = this.#modelRig.spawn(
+        template,
+        cx,
+        cz,
+        plot.yaw,
+        assignment.scale,
+        WORLD_BASE_Y + this.#lift(cx, cz) + 0.05,
+      );
+      if (spawned) adopted += 1;
+    }
+    return adopted;
+  }
+
+  /** Phase 19c: per-frame LOD switch for the adopted plots (focus in world space). */
+  updateModelLods(focusX: number, focusZ: number): void {
+    if (this.#modelRig.count === 0) return;
+    const localX = focusX - this.root.position.x;
+    const localZ = focusZ - this.root.position.z;
+    this.#modelRig.updateLods(localX, localZ);
+  }
+
+  #lift(lx: number, lz: number): number {
+    return this.#heightAt === null
+      ? 0
+      : this.#heightAt(this.#spec.x + lx, this.#spec.z + lz) - this.#baseY;
+  }
+
   /** Static building collision, in world space (same contract as town/Aohara hits). */
   collideTown(car: TownCarProbe): readonly TownHit[] {
     if (this.#disposed) return [];
@@ -248,12 +321,15 @@ export class MassingCityWorld {
       massingCityClutter: this.#clutterCount,
       massingCityNeonSigns: this.#neonSignCount,
       massingCityLightPools: this.#lightPools?.mesh.count ?? 0,
+      massingCityWorldModels: this.#modelRig.count,
     };
   }
 
   dispose(): void {
     if (this.#disposed) return;
     this.#disposed = true;
+    // Phase 19c: unparent the model clones (shared geometries belong to the library).
+    this.#modelRig.dispose();
     for (const light of this.#pointLights) {
       light.removeFromParent();
     }
@@ -542,6 +618,8 @@ export class MassingCityWorld {
       const heights: Record<MassingPlot['kind'], number> = { garage: 5, house: 6.5, shop: 4.5 };
       const facades = new InstancedMesh(unitBox, plotFacade, spec.plots.length);
       const roofs = new InstancedMesh(unitBox, plotRoof, spec.plots.length);
+      this.#plotFacades = facades;
+      this.#plotRoofs = roofs;
       facades.name = `massing-plot-facades-${spec.regionId}`;
       roofs.name = `massing-plot-roofs-${spec.regionId}`;
       facades.castShadow = true;

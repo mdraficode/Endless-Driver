@@ -23,6 +23,7 @@ import { GpuTrafficWorld } from './gpu-traffic';
 import { WorldEventManager } from './world-events';
 import { resolveUrbanNightGain } from '../config/urban-city';
 import { computeHomePedestrians, PedestrianWorld } from './pedestrians';
+import { WorldModelLibrary } from './world-model-rig';
 import type { AssetResolution } from '../assets/AssetManifest';
 import type { SceneContent, SceneContentContext } from './WorldContent';
 
@@ -410,6 +411,18 @@ export function createDrivingWorld(context: SceneContentContext): SceneContent {
         await vegetation.adoptScanned(context.renderer, resolution);
       } catch (error) {
         console.warn('scanned vegetation unavailable:', (error as Error).message);
+      }
+      // Phase 19c: the GLB building set adopts over the procedural kit once decoded —
+      // town houses first (always resident), then the streamed cities' plot upgrades.
+      try {
+        const worldModels = new WorldModelLibrary();
+        const loaded = await worldModels.loadAll(context.renderer, resolution);
+        if (loaded > 0) {
+          town.adoptWorldModels(worldModels);
+          cityStreamer?.setWorldModels(worldModels);
+        }
+      } catch (error) {
+        console.warn('world models unavailable:', (error as Error).message);
       }
     },
     sampleHeight: (x, z) => terrainSampler.heightAt(x, z),

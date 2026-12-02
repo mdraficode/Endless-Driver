@@ -16,6 +16,7 @@ import { ROAD_WINDOW_CELLS } from './road-layout';
 import { massingCityForRegion, type MassingCitySpec } from './city-content';
 import { computeRegionPedestrians, type RegionPedestrianData } from './pedestrians';
 import { MassingCityWorld } from './urban-massing';
+import type { WorldModelLibrary } from './world-model-rig';
 import { computeRegionClutter } from './urban-clutter';
 import type { WorldPlan } from './world-plan';
 import type { TownCarProbe, TownHit } from './town';
@@ -43,6 +44,8 @@ export class CityStreamer {
   /** LRU order: last entry is the least recently active (unbuilt first on budget pressure). */
   readonly #lru: string[] = [];
   #disposed = false;
+  /** Phase 19c: the GLB building library (set after the loading overlay; may arrive late). */
+  #worldModels: WorldModelLibrary | null = null;
 
   /** Phase 10.3: the pedestrian system streams its region data in and out with the cities. */
   readonly #pedestrians: {
@@ -102,6 +105,10 @@ export class CityStreamer {
   /** Per-frame steering: build the nearest approachable city, release far ones. */
   update(focus: { readonly x: number; readonly z: number }): void {
     if (this.#disposed) return;
+    // Phase 19c: the adopted plots' LODs follow the car.
+    for (const city of this.#live.values()) {
+      city.updateModelLods(focus.x, focus.z);
+    }
     // Release cities the player has left.
     for (const [regionId, city] of [...this.#live]) {
       const distance = Math.hypot(city.root.position.x - focus.x, city.root.position.z - focus.z);
@@ -131,6 +138,10 @@ export class CityStreamer {
       heightAt: (x, z) => this.#terrainSampler.heightAt(x, z),
       ...(clutter === undefined ? {} : { clutter }),
     });
+    // Phase 19c: the plots' GLB upgrades, when the library has arrived.
+    if (this.#worldModels !== null) {
+      city.adoptWorldModels(this.#worldModels);
+    }
     this.#attach(city);
     this.#live.set(next.regionId, city);
     this.#lru.push(next.regionId);
@@ -143,6 +154,18 @@ export class CityStreamer {
 
   setDaylight(state: DaylightState): void {
     this.nightGain.value = resolveUrbanNightGain(state.sunElevationDegrees);
+  }
+
+  /**
+   * Phase 19c: the world-model library has loaded (or gained templates) — adopt the GLB plot
+   * upgrades in every live city. Cities built before the library arrives keep their procedural
+   * boxes until this runs; cities built after adopt at construction.
+   */
+  setWorldModels(library: WorldModelLibrary): void {
+    this.#worldModels = library;
+    for (const city of this.#live.values()) {
+      city.adoptWorldModels(library);
+    }
   }
 
   /**
@@ -172,6 +195,8 @@ export class CityStreamer {
       stats.massingCityInfill = (stats.massingCityInfill ?? 0) + (cityStats.massingCityInfill ?? 0);
       stats.massingCityPointLights =
         (stats.massingCityPointLights ?? 0) + (cityStats.massingCityPointLights ?? 0);
+      stats.massingCityWorldModels =
+        (stats.massingCityWorldModels ?? 0) + (cityStats.massingCityWorldModels ?? 0);
     }
     return stats;
   }

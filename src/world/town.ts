@@ -30,6 +30,8 @@ import {
 import { bindScannedPbrMaps } from './scanned-pbr';
 import { generateChunkVegetation } from './vegetation-placement';
 import { hash01 } from './vegetation-placement';
+import { townModelAssignment } from './world-model-plots';
+import { WorldModelRig, type WorldModelLibrary } from './world-model-rig';
 
 /**
  * Yūhi Town (Phase 4 Increment 5b): the built district. Placement is pure and
@@ -53,6 +55,15 @@ export interface BuildingPlacement {
   readonly scale: number;
   readonly halfWidth: number;
   readonly halfDepth: number;
+  /**
+   * Phase 19c: when set, this placement's procedural kit is hidden once the world-model library
+   * loads and the named GLB house stands in instead (`TownWorld.adoptWorldModels`). The
+   * halfWidth/halfDepth above already carry the MODEL's footprint for collision and
+   * ground-cover blocking, so the car and the forest agree with what the player sees either
+   * way (procedural fallback or model).
+   */
+  readonly modelId?: string;
+  readonly modelScale?: number;
 }
 
 export interface PolePlacement {
@@ -176,6 +187,10 @@ export function generateTownBuildings(
           ? roadYaw + (hash01(cellX, cellZ, 233) < 0.5 ? 0 : Math.PI)
           : Math.floor(hash01(cellX, cellZ, 239) * 4) * (Math.PI / 2);
       const scale = 0.92 + hash01(cellX, cellZ, 241) * 0.22;
+      // Phase 19c: a deterministic share of houses wear a GLB facade (adopted async by
+      // TownWorld.adoptWorldModels; the procedural box is the standing fallback). The
+      // collision/ground-cover footprint follows the MODEL when it is assigned.
+      const model = townModelAssignment(cellX, cellZ, spec.width * scale);
       placements.push({
         key: `b${cellX},${cellZ}`,
         archetype,
@@ -184,8 +199,9 @@ export function generateTownBuildings(
         z,
         yaw,
         scale,
-        halfWidth: (spec.width / 2) * scale,
-        halfDepth: (spec.depth / 2) * scale,
+        halfWidth: model !== null ? model.halfWidth : (spec.width / 2) * scale,
+        halfDepth: model !== null ? model.halfDepth : (spec.depth / 2) * scale,
+        ...(model === null ? {} : { modelId: model.modelId, modelScale: model.scale }),
       });
     }
   }
@@ -619,6 +635,13 @@ export class TownWorld {
   #polesDown = 0;
   #time = 0;
   #disposed = false;
+  /** Phase 19c: GLB houses standing in for adopted placements (see adoptWorldModels). */
+  #modelRig = new WorldModelRig(this.root);
+  /**
+   * Phase 19c: per building, the instanced slots that draw its procedural kit — so adopting a
+   * model can scale those four slots to zero without redrawing anything else.
+   */
+  #buildingSlots = new Map<string, { index: number; meshes: InstancedMesh[] }>();
 
   constructor(sampler: TerrainSampler, surfaceTextures?: SurfaceTextureLibrary) {
     this.root.name = 'TownWorld';
@@ -673,6 +696,7 @@ export class TownWorld {
     const dummy = new Object3D();
     for (let archetype = 0; archetype < BUILDING_ARCHETYPES.length; archetype += 1) {
       const placed = this.buildings.filter((b) => b.archetype === archetype);
+      const archSlots: InstancedMesh[] = [];
       for (const [kind, build, material] of [
         ['walls', buildWallBodyGeometry, wallMaterial],
         ['wall-details', buildWallDetailGeometry, wallDetailMaterial],
@@ -693,6 +717,7 @@ export class TownWorld {
         });
         mesh.instanceMatrix.needsUpdate = true;
         this.root.add(mesh);
+        archSlots.push(mesh);
       }
 
       const glazing = buildWindowGeometry(archetype);
@@ -715,7 +740,12 @@ export class TownWorld {
       });
       glassMesh.instanceMatrix.needsUpdate = true;
       this.root.add(glassMesh);
+      archSlots.push(glassMesh);
       this.#facadeWindowCount += glazing.count * placed.length;
+      // Phase 19c: remember the slots so adoptWorldModels can hide a building's box.
+      placed.forEach((building, index) => {
+        this.#buildingSlots.set(building.key, { index, meshes: archSlots });
+      });
     }
 
     const poleMesh = new InstancedMesh(
@@ -920,9 +950,54 @@ export class TownWorld {
     return hits;
   }
 
-  /** Animates folding poles (runs beside the terrain streaming hook). */
-  updateStreaming(_focus: { x: number; z: number }, deltaSeconds: number): void {
-    if (this.#disposed || deltaSeconds <= 0 || this.#poleRecords.size === 0) {
+  /**
+   * Phase 19c: adopt the loaded world-model library. For every placement that was assigned a
+   * GLB house, its procedural kit's instanced slots are scaled to zero and the model stands in
+   * on the same lot (same centre, yaw, ground). Placements whose model has not loaded keep the
+   * box — the caller may invoke this again later, and each building is adopted at most once.
+   * Returns how many buildings were adopted.
+   */
+  adoptWorldModels(library: WorldModelLibrary): number {
+    if (this.#disposed) return 0;
+    let adopted = 0;
+    const dummy = new Object3D();
+    for (const building of this.buildings) {
+      if (building.modelId === undefined || building.modelScale === undefined) continue;
+      const template = library.template(building.modelId);
+      if (template === null) continue;
+      const slot = this.#buildingSlots.get(building.key);
+      if (slot !== undefined) {
+        dummy.position.set(building.x, building.y, building.z);
+        dummy.quaternion.setFromAxisAngle(UP, building.yaw);
+        dummy.scale.setScalar(0);
+        dummy.updateMatrix();
+        for (const mesh of slot.meshes) {
+          mesh.setMatrixAt(slot.index, dummy.matrix);
+          mesh.instanceMatrix.needsUpdate = true;
+        }
+      }
+      // The procedural kit sits its base at building.y (0.25 sunk against the ground seam);
+      // rest the model's base on the same datum with a 5 cm sink for the same seam cover.
+      const spawned = this.#modelRig.spawn(
+        template,
+        building.x,
+        building.z,
+        building.yaw,
+        building.modelScale,
+        building.y + 0.05,
+      );
+      if (spawned) adopted += 1;
+    }
+    return adopted;
+  }
+
+  /** Animates folding poles and switches the adopted houses' LODs (runs beside the terrain streaming hook). */
+  updateStreaming(focus: { x: number; z: number }, deltaSeconds: number): void {
+    if (this.#disposed || deltaSeconds <= 0) {
+      return;
+    }
+    this.#modelRig.updateLods(focus.x, focus.z);
+    if (this.#poleRecords.size === 0) {
       return;
     }
     const dt = Math.min(deltaSeconds, 0.05);
@@ -958,6 +1033,7 @@ export class TownWorld {
       townFacadeWindows: this.#facadeWindowCount,
       townPoles: this.poles.length,
       townPolesDown: this.#polesDown,
+      townWorldModels: this.#modelRig.count,
     };
   }
 
@@ -966,6 +1042,9 @@ export class TownWorld {
       return;
     }
     this.#disposed = true;
+    // Phase 19c: unparent the model clones before the sweep (their geometries are shared with
+    // the library and must not be disposed here).
+    this.#modelRig.dispose();
     this.root.traverse((object) => {
       if (object instanceof InstancedMesh) {
         object.geometry.dispose();
