@@ -100,7 +100,7 @@ Each entry is listed under its own licence. CC0 assets require no attribution, b
   - file: `assets/textures/snow_01_1k_diff_1k.jpg`, `assets/textures/snow_01_1k_nor_gl_1k.jpg`, `assets/textures/snow_01_1k_rough_1k.jpg`, `assets/textures/snow_01_1k_arm_1k.jpg`, `assets/textures/snow_01_1k_disp_1k.jpg`
 - **Snow 01 — 512px PBR set** — Rob Tuytel — [source](https://polyhaven.com/a/snow_01) — CC0-1.0
   - file: `assets/textures/snow_01_512_diff_512.jpg`, `assets/textures/snow_01_512_nor_gl_512.jpg`, `assets/textures/snow_01_512_rough_512.jpg`, `assets/textures/snow_01_512_arm_512.jpg`, `assets/textures/snow_01_512_disp_512.jpg`
-- **Atelier GT Coupé (red) — Blender** — Endless Driver atelier — [source](https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/author-gt-coupe.py) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Atelier GT Coupé (red) — Blender** — Endless Driver atelier — [source](https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/bake-atelier-pbr.py) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
   - file: `assets/models/vehicle-atelier-gt-coupe.glb`
 - **Drift Coupé (wide arches, rear wing) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/drift-coupe-with-wide-arches-and-rear-wing-generic-v2-c6227929) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
   - file: `assets/models/vehicle-drift-coupe.glb`

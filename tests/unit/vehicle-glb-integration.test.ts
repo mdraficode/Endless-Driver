@@ -8,9 +8,14 @@
  * transcoder workers are needed, and the meshopt decoder is self-contained WASM. The
  * eleven textured vehicles take the identical path in the browser (their files are covered
  * by the `assets:verify` decode gate + the GLB contract checks); a fake renderer keeps
- * KTX2Loader from probing a GPU it does not have.
+ * KTX2Loader from probing a GPU it does not have. The Atelier GT now carries a baked PBR
+ * set (baseColor + metallicRoughness + normal as KTX2), so in Node its KTX2 textures
+ * resolve to 1x1 placeholders — the geometry, LOD hierarchy, and the strict wheel/steering
+ * contract still run through the genuine pipeline unchanged.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { DataTexture, SRGBColorSpace } from 'three';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { createServer, type Server } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
@@ -27,9 +32,26 @@ const MIME: Record<string, string> = {
 let server: Server;
 let baseUrl = '';
 const realFetch = globalThis.fetch.bind(globalThis);
+let originalKtx2Load: ((...args: unknown[]) => unknown) | undefined;
 
 /** Serves the built `public/` directory over loopback, exactly like the preview does. */
 beforeAll(async () => {
+  // Node has no `self`, but `GLTFLoader` reads `self.URL` for every image source (the
+  // texture-less vehicles never reach that line, which is why they load in Node as-is).
+  (globalThis as Record<string, unknown>).self = globalThis;
+  // The KTX2 transcoder is browser-only (Web Worker + a transcoder-file fetch), so resolve each
+  // KTX2 texture as a 1x1 placeholder. The geometry, LOD hierarchy, and the meshopt contract
+  // still run through the genuine `loadModelAsset` pipeline; the KTX2 containers themselves are
+  // structurally verified by `assets:verify` — the same split the textured vehicles use.
+  const ktx2Proto = KTX2Loader.prototype as unknown as { load?: (...args: unknown[]) => unknown };
+  originalKtx2Load = ktx2Proto.load as (...args: unknown[]) => unknown;
+  ktx2Proto.load = function (this: unknown, ...args: unknown[]) {
+    const onLoad = args[1] as ((t: unknown) => void) | undefined;
+    const texture = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+    texture.colorSpace = SRGBColorSpace;
+    onLoad?.(texture);
+    return this;
+  };
   server = createServer((req, res) => {
     void (async () => {
       try {
@@ -62,6 +84,9 @@ beforeAll(async () => {
 
 afterAll(async () => {
   globalThis.fetch = realFetch;
+  if (originalKtx2Load !== undefined) {
+    (KTX2Loader.prototype as unknown as { load: unknown }).load = originalKtx2Load;
+  }
   await new Promise<void>((done) => server.close(() => done()));
 });
 

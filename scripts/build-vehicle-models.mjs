@@ -34,7 +34,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { Document, NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from '@gltf-transform/extensions';
 import { dedup, prune, simplify, meshopt } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
@@ -65,16 +65,16 @@ const VEHICLES = [
     // Phase 20 — first Blender-authored vehicle (parametric bpy source, committed).
     id: 'vehicle-atelier-gt-coupe',
     name: 'Atelier GT Coupé (red) — Blender',
-    file: 'atelier-gt-coupe-source.glb',
+    file: 'atelier-gt-coupe-baked.glb',
     slug: 'atelier-gt-coupe',
     sourceUrl:
-      'https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/author-gt-coupe.py',
+      'https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/bake-atelier-pbr.py',
     creator: 'Endless Driver atelier',
     licence: 'CC0-1.0',
     provenance:
-      'Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py (public domain dedication)',
-    bytes: 889816,
-    sha256: '8cca2dec355c50cff857b43fea8109f407de5155a15fab9cd2bea232e8774783',
+      'Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py, then baked to a 1024px PBR set (baseColor + metallicRoughness + normal, sRGB/linear split per glTF) by scripts/blender/bake-atelier-pbr.py (public domain dedication)',
+    bytes: 3535232,
+    sha256: '61c6e6f9746570adb614a553cca24e22072ff003ba7f013efa357fbe84eafa4b',
     role: 'Roster sport: the first Blender-authored silhouette — long-hood GT coupé in deep red.',
   },
   {
@@ -734,6 +734,18 @@ function copyMaterial(src, destDoc, materialMap, textureMap, renames) {
     if (!textureMap.has(texture)) textureMap.set(texture, { copied: null });
     material[setter](copyTexture(texture, destDoc, textureMap));
   }
+  // Clearcoat (KHR_materials_clearcoat) is the one glTF extension the authored cars use
+  // (Blender's coat inputs); the Innerscene sources never carry it, so this stays a no-op
+  // for them. three.js GLTFLoader maps it to MeshPhysicalMaterial's clearcoat.
+  const srcCc = src.getExtension('KHR_materials_clearcoat');
+  if (srcCc) {
+    const cc = destDoc.createExtension(KHRMaterialsClearcoat).createClearcoat();
+    if (typeof srcCc.getClearcoatFactor === 'function')
+      cc.setClearcoatFactor(srcCc.getClearcoatFactor());
+    if (typeof srcCc.getClearcoatRoughnessFactor === 'function')
+      cc.setClearcoatRoughnessFactor(srcCc.getClearcoatRoughnessFactor());
+    material.setExtension('KHR_materials_clearcoat', cc);
+  }
   materialMap.set(src, material);
   return material;
 }
@@ -1069,6 +1081,13 @@ async function buildVehicle(entry) {
   });
   const hasTextures = ktx2.textures > 0;
 
+  // KHR_materials_clearcoat on the authored car's paint (Blender's coat inputs); absent on
+  // the Innerscene sources.
+  const hasClearcoat = out
+    .getRoot()
+    .listMaterials()
+    .some((m) => m.getExtension('KHR_materials_clearcoat') !== undefined);
+
   await out.transform(dedup(), prune());
   // prune() drops the mesh-less LOD1/LOD2 steering pivots, but the runtime's LOD resolver requires
   // one per level (it rotates them). Recreate them after the prune.
@@ -1100,6 +1119,7 @@ async function buildVehicle(entry) {
     sha256: sha256(outBytes),
     ktx2: ktx2.textures,
     hasTextures,
+    hasClearcoat,
     wheelbase: alignment.wheelbase,
     track: alignment.track,
     radius: alignment.radius,
@@ -1156,7 +1176,7 @@ function countNodeTriangles(doc, node) {
 /* ------------------------------ manifest ------------------------------ */
 
 function buildManifestEntry(result) {
-  const { entry, lods, bytes, sha256: digest, ktx2, hasTextures } = result;
+  const { entry, lods, bytes, sha256: digest, ktx2, hasTextures, hasClearcoat } = result;
   const budget = requireBudget('hero');
   assert(bytes <= budget.maxBytes, `${entry.id}: output ${bytes} B exceeds the hero budget`);
   assert(lods.length === budget.maxLods, `${entry.id}: expected ${budget.maxLods} LODs`);
@@ -1198,6 +1218,7 @@ function buildManifestEntry(result) {
         hasTextures
           ? 'KHR_texture_basisu (KTX2, Basis ETC1S)'
           : 'Flat-colour materials only (no textures)',
+        ...(hasClearcoat ? ['KHR_materials_clearcoat (paint coat layer)'] : []),
       ],
       lods: lods.map((lod) => ({
         level: lod.level,
@@ -1228,10 +1249,13 @@ function buildManifestEntry(result) {
       },
     ],
     verification: {
-      extensionsUsed: hasTextures
-        ? ['EXT_meshopt_compression', 'KHR_texture_basisu']
-        : ['EXT_meshopt_compression'],
+      extensionsUsed: [
+        'EXT_meshopt_compression',
+        ...(hasTextures ? ['KHR_texture_basisu'] : []),
+        ...(hasClearcoat ? ['KHR_materials_clearcoat'] : []),
+      ],
       hasTextures,
+      hasClearcoat,
       wheelAlignment: {
         frontZ: FRONT_WHEEL[2],
         rearZ: REAR_WHEEL[2],

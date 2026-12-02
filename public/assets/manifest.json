@@ -3349,7 +3349,7 @@
       "name": "Atelier GT Coupé (red) — Blender",
       "assetClass": "hero",
       "source": {
-        "url": "https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/author-gt-coupe.py",
+        "url": "https://github.com/mdraficode/Endless-Driver/blob/main/scripts/blender/bake-atelier-pbr.py",
         "creator": "Endless Driver atelier",
         "licence": "CC0-1.0",
         "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -3359,8 +3359,8 @@
       "role": "Roster sport: the first Blender-authored silhouette — long-hood GT coupé in deep red.",
       "pipeline": {
         "resolution": "1024",
-        "sourceBytes": 889816,
-        "outputBytes": 347064,
+        "sourceBytes": 3535232,
+        "outputBytes": 721352,
         "reductions": [
           "Game-space alignment: +Y up, -Z forward, wheels on the physics wheel layout",
           "Source wheelbase 2.700 m scaled to 2.7 m; track 1.560 m to 1.56 m; tyres to the 0.34 m physics radius",
@@ -3368,7 +3368,8 @@
           "Three LODs: full / detail parts dropped + 0.7× decimated / silhouette + 0.3× decimated + stub wheels",
           "Texture resize cap 1024px",
           "EXT_meshopt_compression (high)",
-          "Flat-colour materials only (no textures)"
+          "KHR_texture_basisu (KTX2, Basis ETC1S)",
+          "KHR_materials_clearcoat (paint coat layer)"
         ],
         "lods": [
           {
@@ -3393,26 +3394,31 @@
       },
       "sourceFiles": [
         {
-          "path": "atelier-gt-coupe-source.glb",
-          "provenance": "Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py (public domain dedication)",
-          "bytes": 889816,
-          "sha256": "8cca2dec355c50cff857b43fea8109f407de5155a15fab9cd2bea232e8774783"
+          "path": "atelier-gt-coupe-baked.glb",
+          "provenance": "Authored in Blender 4.3.2 from the committed parametric source scripts/blender/author-gt-coupe.py, then baked to a 1024px PBR set (baseColor + metallicRoughness + normal, sRGB/linear split per glTF) by scripts/blender/bake-atelier-pbr.py (public domain dedication)",
+          "bytes": 3535232,
+          "sha256": "61c6e6f9746570adb614a553cca24e22072ff003ba7f013efa357fbe84eafa4b"
         }
       ],
       "files": [
         {
           "slot": "model",
           "path": "assets/models/vehicle-atelier-gt-coupe.glb",
-          "bytes": 347064,
-          "sha256": "84e94d7192424e3c14f68addb1370c2caa615932a3e21f8fe8c01c16e8002e71",
+          "bytes": 721352,
+          "sha256": "fac2d6a7079b4c98ae2406e2b488ec9b9e7ff2f3213922e052b15d84533ed81e",
           "format": "glb",
           "triangles": 34948,
-          "textures": 0
+          "textures": 3
         }
       ],
       "verification": {
-        "extensionsUsed": ["EXT_meshopt_compression"],
-        "hasTextures": false,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_texture_basisu",
+          "KHR_materials_clearcoat"
+        ],
+        "hasTextures": true,
+        "hasClearcoat": true,
         "wheelAlignment": {
           "frontZ": -1.35,
           "rearZ": 1.35,
