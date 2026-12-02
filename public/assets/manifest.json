@@ -2,6 +2,306 @@
   "schemaVersion": 1,
   "assets": [
     {
+      "id": "building-art-deco-8storeys",
+      "kind": "model",
+      "name": "Art Deco Building (8 storeys) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-art-deco-style-stone-8-storeys-1c54ff94",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/detailed-facade-building-art-deco-style-stone-8-storeys-1c54ff94/download"
+      },
+      "role": "City mid-rise: art-deco stone landmark.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 4716188,
+        "outputBytes": 1163704,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (26 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 29800,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 12828,
+            "ratio": 0.43
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 2936,
+            "ratio": 0.099
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "detailed-facade-building-art-deco-style-stone-8-storeys.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 4716188,
+          "sha256": "1e596799f9a2cca93791bdfc20a45ae05554cb478d3964d53023c692be2b1d63"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/building-art-deco-8storeys.glb",
+          "bytes": 1163704,
+          "sha256": "9bc1978431c459ba35fcf7d1d304b7631e2a96197e1fb1ced6c3c8ea1d4e58d6",
+          "format": "glb",
+          "triangles": 29800,
+          "textures": 26
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [23, 33.4, 21]
+      }
+    },
+    {
+      "id": "building-brick-6storeys",
+      "kind": "model",
+      "name": "Classic Brick Building (6 storeys) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-classic-brick-6-storeys-83165656",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/detailed-facade-building-classic-brick-6-storeys-83165656/download"
+      },
+      "role": "City mid-rise: classic brick commercial block.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 5152264,
+        "outputBytes": 1225236,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (28 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 31208,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 10158,
+            "ratio": 0.325
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 3656,
+            "ratio": 0.117
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "detailed-facade-building-classic-brick-6-storeys.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 5152264,
+          "sha256": "06c7e2e5f46574224d900ce0c711eefd527833fb32d011860ead09f5bdd67c4f"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/building-brick-6storeys.glb",
+          "bytes": 1225236,
+          "sha256": "c4c9792f6f55a0e39fa6e9523d325e604307cce2422c96839c60176f8214dc1f",
+          "format": "glb",
+          "triangles": 31208,
+          "textures": 28
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [22.8, 29.2, 21]
+      }
+    },
+    {
+      "id": "building-glass-office-14",
+      "kind": "model",
+      "name": "Modern Glass Office (14 storeys) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-modern-glass-office-14-storeys-fe7ed50e",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/detailed-facade-building-modern-glass-office-14-storeys-fe7ed50e/download"
+      },
+      "role": "City high-rise: modern glass office tower for the financial district.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 2141732,
+        "outputBytes": 363508,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (14 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 4700,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 1768,
+            "ratio": 0.376
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 588,
+            "ratio": 0.125
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "detailed-facade-building-modern-glass-office-14-storeys.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 2141732,
+          "sha256": "ffb697e6c36fa59a43994212499fea4696fa494f12ed035acba52ef704794119"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/building-glass-office-14.glb",
+          "bytes": 363508,
+          "sha256": "2435005e13c5edcfb5edef209f7884f16ff19d9f75b6b1fefa2ab4be457c8c3b",
+          "format": "glb",
+          "triangles": 4700,
+          "textures": 14
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [26, 57.7, 30]
+      }
+    },
+    {
+      "id": "building-police-station",
+      "kind": "model",
+      "name": "Two-Storey Police Station — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/police-station-two-storeys-with-cells-wing-and-sally-port-ge-c8de11c6",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/police-station-two-storeys-with-cells-wing-and-sally-port-ge-c8de11c6/download"
+      },
+      "role": "City civic: two-storey police station with cells wing and sally port.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 512044,
+        "outputBytes": 104368,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (10 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 3208,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 1360,
+            "ratio": 0.424
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 412,
+            "ratio": 0.128
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "police-station-two-storeys-with-cells-wing-and-sally-port-ge.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 512044,
+          "sha256": "86295d614be7012f5c8e838e415d3d2315d94aa69cde5c6fe9c1be51b796eac8"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/building-police-station.glb",
+          "bytes": 104368,
+          "sha256": "e6f531d4cb903c33f30d350e7d31caab5544ea89b052de8248cbb33c8b90ef17",
+          "format": "glb",
+          "triangles": 3208,
+          "textures": 10
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [60.2, 8.2, 50]
+      }
+    },
+    {
       "id": "hdri-bamboo-tunnel-1k",
       "kind": "hdri",
       "name": "Bamboo Tunnel — 1K HDR",
@@ -470,6 +770,306 @@
             "imageName": "wheel-brake-disc_Base_Color.png.003"
           }
         ]
+      }
+    },
+    {
+      "id": "house-concrete-courtyard",
+      "kind": "model",
+      "name": "Minimalist Concrete Courtyard House — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/minimalist-exposed-concrete-courtyard-house-generic-5be1b53a",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/minimalist-exposed-concrete-courtyard-house-generic-5be1b53a/download"
+      },
+      "role": "Residential: minimalist exposed-concrete courtyard house.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 275584,
+        "outputBytes": 54088,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (6 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 1100,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 550,
+            "ratio": 0.5
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 380,
+            "ratio": 0.345
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "minimalist-exposed-concrete-courtyard-house-generic.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 275584,
+          "sha256": "51aee4d1bcc180cf898457b3ffc9429f007ede25a991ec4aaf9747b525dd2236"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/house-concrete-courtyard.glb",
+          "bytes": 54088,
+          "sha256": "0eb9f55e2ec0b51f58780eae9d54d27c184ee43a62412d55182c6201b6e593f5",
+          "format": "glb",
+          "triangles": 1100,
+          "textures": 6
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [18, 3.6, 14]
+      }
+    },
+    {
+      "id": "house-concrete-light-slot",
+      "kind": "model",
+      "name": "Concrete House (light slot & water court) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/concrete-house-with-light-slot-and-water-court-generic-c93ea161",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/concrete-house-with-light-slot-and-water-court-generic-c93ea161/download"
+      },
+      "role": "Residential: exposed-concrete house with light slot and water court.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 246892,
+        "outputBytes": 33024,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (6 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 264,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 136,
+            "ratio": 0.515
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 112,
+            "ratio": 0.424
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "concrete-house-with-light-slot-and-water-court-generic.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 246892,
+          "sha256": "eb678306c489b5960102a14078800fff9d841e93021d2e392924deb2fe494bdd"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/house-concrete-light-slot.glb",
+          "bytes": 33024,
+          "sha256": "5c4fa80d5adfbd883690e5c6842b43a75297472835789cf05786ec79706bd812",
+          "format": "glb",
+          "triangles": 264,
+          "textures": 6
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [21.04, 6.8, 10]
+      }
+    },
+    {
+      "id": "house-japanese-minimalist",
+      "kind": "model",
+      "name": "Minimalist Japanese Row House — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/minimalist-row-house-japanese-style-generic-9f432221",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/minimalist-row-house-japanese-style-generic-9f432221/download"
+      },
+      "role": "Residential: minimalist Japanese-style row house.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 347136,
+        "outputBytes": 63880,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (7 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 1580,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 622,
+            "ratio": 0.394
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 458,
+            "ratio": 0.29
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "minimalist-row-house-japanese-style-generic.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 347136,
+          "sha256": "85e5f2d73791c0ab86a89fa8da113dd952892a9f09398a6cb58e466e57240556"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/house-japanese-minimalist.glb",
+          "bytes": 63880,
+          "sha256": "ca1ba34a809b32f9526de5b24519d87d0e85b42f48af060b2b2b5d0f3d48f789",
+          "format": "glb",
+          "triangles": 1580,
+          "textures": 7
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [13.1, 6.85, 15.25]
+      }
+    },
+    {
+      "id": "house-japanese-row",
+      "kind": "model",
+      "name": "Japanese Row House (Sumiyoshi azuma) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/row-house-in-sumiyoshi-azuma-house-approximate-model-44ffe4f2",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/row-house-in-sumiyoshi-azuma-house-approximate-model-44ffe4f2/download"
+      },
+      "role": "Residential: Japanese-style row house (Sumiyoshi azuma house).",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 326756,
+        "outputBytes": 51780,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (7 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 864,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 388,
+            "ratio": 0.449
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 168,
+            "ratio": 0.194
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "row-house-in-sumiyoshi-azuma-house-approximate-model.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 326756,
+          "sha256": "b7f7f2951c6b64bebbd487d27ed263543ff606bb13222346fd03640d65ff7106"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/house-japanese-row.glb",
+          "bytes": 51780,
+          "sha256": "878d7f48be7f915a9510a0f01ade7b3637c4596d6b8e48d24a391aa29d730716",
+          "format": "glb",
+          "triangles": 864,
+          "textures": 7
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [13.3, 6.6, 14.1]
       }
     },
     {
@@ -1440,6 +2040,231 @@
         ],
         "images": 3,
         "nodes": ["lod1", "lod2", "lod0"]
+      }
+    },
+    {
+      "id": "prop-fuel-station",
+      "kind": "model",
+      "name": "Fuel Station (canopy, shop & car wash) — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/fuel-station-with-canopy-shop-and-car-wash-generic-7c56b449",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/fuel-station-with-canopy-shop-and-car-wash-generic-7c56b449/download"
+      },
+      "role": "Street set: fuel station with canopy, shop and car wash.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 849244,
+        "outputBytes": 188904,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (15 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 6024,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 1544,
+            "ratio": 0.256
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 836,
+            "ratio": 0.139
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "fuel-station-with-canopy-shop-and-car-wash-generic.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 849244,
+          "sha256": "917f595d1f681f3e68b3ebc6b5f61203857eeed6ab92abeedccb5faa7cdf694f"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/prop-fuel-station.glb",
+          "bytes": 188904,
+          "sha256": "518c1b448d629fd05c5e4615e62b4b1ae5a7d526aae3dae289f2022c81f5ce55",
+          "format": "glb",
+          "triangles": 6024,
+          "textures": 15
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [65, 7.1, 60]
+      }
+    },
+    {
+      "id": "prop-street-kiosk",
+      "kind": "model",
+      "name": "Crêpe & Churro Street Kiosk — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/crepe-and-churro-kiosk-stall-491cfff9",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/crepe-and-churro-kiosk-stall-491cfff9/download"
+      },
+      "role": "Street set: small street food kiosk for plaza and roadside plots.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 348636,
+        "outputBytes": 78264,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (8 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 900,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 400,
+            "ratio": 0.444
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 176,
+            "ratio": 0.196
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "crepe-and-churro-kiosk-stall.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 348636,
+          "sha256": "2d8e4e15443076455809469af0b3d604caaff70bb4bce4c0aab2acd85811c364"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/prop-street-kiosk.glb",
+          "bytes": 78264,
+          "sha256": "5a3284aef29fc06ebdc0f6f76004d973f6bfd702b00cc829ee336df2d9eaae79",
+          "format": "glb",
+          "triangles": 900,
+          "textures": 8
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [2.5, 3.1, 2.32]
+      }
+    },
+    {
+      "id": "street-furniture-kit",
+      "kind": "model",
+      "name": "Sidewalk & Street Furniture Kit — Innerscene",
+      "assetClass": "world",
+      "source": {
+        "url": "https://www.innerscene.com/tools/library/3d-parts/sidewalk-and-street-furniture-kit-1d4f6cc5",
+        "creator": "Innerscene",
+        "licence": "CC0-1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved": "2026-12-01",
+        "pinnedUrl": "https://www.innerscene.com/api/library/sidewalk-and-street-furniture-kit-1d4f6cc5/download"
+      },
+      "role": "Street set: sidewalk strip with benches, bins, lamps and bollards.",
+      "pipeline": {
+        "resolution": "1024",
+        "sourceBytes": 3214484,
+        "outputBytes": 708812,
+        "reductions": [
+          "Real-world metre scale kept; base-centre origin (footprint centre at y=0) for plot placement",
+          "Three LODs: full / ~0.5× / ~0.15× by adaptive voxel clustering (topology-independent)",
+          "Texture cap 1024px (33 resized)",
+          "EXT_meshopt_compression (high) + KHR_mesh_quantization",
+          "KHR_texture_basisu (KTX2, Basis ETC1S)"
+        ],
+        "lods": [
+          {
+            "level": 0,
+            "node": "lod0",
+            "triangles": 7916,
+            "ratio": 1
+          },
+          {
+            "level": 1,
+            "node": "lod1",
+            "triangles": 3288,
+            "ratio": 0.415
+          },
+          {
+            "level": 2,
+            "node": "lod2",
+            "triangles": 1262,
+            "ratio": 0.159
+          }
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "sidewalk-and-street-furniture-kit.glb",
+          "provenance": "Innerscene CC0 library (original model, public domain dedication)",
+          "bytes": 3214484,
+          "sha256": "8bb832bae688a331aaf4b6a4a7288b29a7013732253445926c22f67b8605a27b"
+        }
+      ],
+      "files": [
+        {
+          "slot": "model",
+          "path": "assets/models/street-furniture-kit.glb",
+          "bytes": 708812,
+          "sha256": "aa5ea23277494c4e86a1f8e7b734509b19f107dccfa67d211d563013fefc71d8",
+          "format": "glb",
+          "triangles": 7916,
+          "textures": 33
+        }
+      ],
+      "verification": {
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "hasTextures": true,
+        "boundsMeters": [42.06, 9.6, 9.71]
       }
     },
     {
@@ -3533,5 +4358,5 @@
       }
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }

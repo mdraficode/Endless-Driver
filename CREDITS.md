@@ -19,6 +19,14 @@ When a CC BY asset is present, the manifest-derived **Assets used** section belo
 
 Each entry is listed under its own licence. CC0 assets require no attribution, but their creators and sources are recorded. For CC BY assets, the **Required attribution** text must accompany redistribution and is also shown in the in-game credits view.
 
+- **Art Deco Building (8 storeys) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-art-deco-style-stone-8-storeys-1c54ff94) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/building-art-deco-8storeys.glb`
+- **Classic Brick Building (6 storeys) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-classic-brick-6-storeys-83165656) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/building-brick-6storeys.glb`
+- **Modern Glass Office (14 storeys) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/detailed-facade-building-modern-glass-office-14-storeys-fe7ed50e) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/building-glass-office-14.glb`
+- **Two-Storey Police Station — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/police-station-two-storeys-with-cells-wing-and-sally-port-ge-c8de11c6) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/building-police-station.glb`
 - **Bamboo Tunnel — 1K HDR** — Dimitrios Savva, Jarod Guest — [source](https://polyhaven.com/a/bamboo_tunnel) — CC0-1.0
   - file: `assets/hdri/bamboo_tunnel_1k.hdr`
 - **Cedar Bridge Sunset — 1K HDR** — Greg Zaal — [source](https://polyhaven.com/a/cedar_bridge_sunset_1) — CC0-1.0
@@ -28,6 +36,14 @@ Each entry is listed under its own licence. CC0 assets require no attribution, b
 - **Generic Sport Coupé Car — MMC Works** — MMC Works — [source](https://sketchfab.com/3d-models/generic-sport-coupe-car-820a13c4831c41959ce75e6c2014e882) — [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
   - file: `assets/models/hero-car-mmc-generic-sport-coupe.glb`
   - **Required attribution:** Generic Sport Coupé Car by MMC Works, from https://sketchfab.com/3d-models/generic-sport-coupe-car-820a13c4831c41959ce75e6c2014e882; licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The supplied archive replaces textures/media.png with a neutral dashboard screen. The game conversion aligns the model to the vehicle physics, creates LODs, and optimizes textures and geometry for runtime.
+- **Minimalist Concrete Courtyard House — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/minimalist-exposed-concrete-courtyard-house-generic-5be1b53a) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/house-concrete-courtyard.glb`
+- **Concrete House (light slot & water court) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/concrete-house-with-light-slot-and-water-court-generic-c93ea161) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/house-concrete-light-slot.glb`
+- **Minimalist Japanese Row House — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/minimalist-row-house-japanese-style-generic-9f432221) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/house-japanese-minimalist.glb`
+- **Japanese Row House (Sumiyoshi azuma) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/row-house-in-sumiyoshi-azuma-house-approximate-model-44ffe4f2) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/house-japanese-row.glb`
 - **Hinode Film** — Endless Driver project (generated) — [source](https://github.com/mdraficode/Endless-Driver/blob/main/scripts/build-lut.mjs) — Project-Generated
   - file: `assets/luts/hinode-film-17.cube`
 - **Boulder 01 — 1K scanned prop** — James Ray Cock — [source](https://polyhaven.com/a/boulder_01) — CC0-1.0
@@ -42,6 +58,12 @@ Each entry is listed under its own licence. CC0 assets require no attribution, b
   - file: `assets/models/island-tree-01.glb`, `assets/models/island-tree-01_512.glb`
 - **Tree Stump 01 — 1K scanned stump** — Rob Tuytel — [source](https://polyhaven.com/a/tree_stump_01) — CC0-1.0
   - file: `assets/models/tree-stump-01.glb`, `assets/models/tree-stump-01_512.glb`
+- **Fuel Station (canopy, shop & car wash) — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/fuel-station-with-canopy-shop-and-car-wash-generic-7c56b449) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/prop-fuel-station.glb`
+- **Crêpe & Churro Street Kiosk — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/crepe-and-churro-kiosk-stall-491cfff9) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/prop-street-kiosk.glb`
+- **Sidewalk & Street Furniture Kit — Innerscene** — Innerscene — [source](https://www.innerscene.com/tools/library/3d-parts/sidewalk-and-street-furniture-kit-1d4f6cc5) — [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - file: `assets/models/street-furniture-kit.glb`
 - **Asphalt 03 — 1K PBR set** — Dario Barresi, Charlotte Baglioni — [source](https://polyhaven.com/a/asphalt_03) — CC0-1.0
   - file: `assets/textures/asphalt_03_1k_diff_1k.jpg`, `assets/textures/asphalt_03_1k_nor_gl_1k.jpg`, `assets/textures/asphalt_03_1k_rough_1k.jpg`, `assets/textures/asphalt_03_1k_arm_1k.jpg`
 - **Asphalt 03 — 512px PBR set** — Dario Barresi, Charlotte Baglioni — [source](https://polyhaven.com/a/asphalt_03) — CC0-1.0

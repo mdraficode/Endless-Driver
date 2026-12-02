@@ -46,6 +46,24 @@ export const MODEL_BUDGETS = {
     maxLods: 3,
   },
   /**
+   * A city building or street set piece placed on a plot: a brick or art-deco facade, a house, a
+   * fuel station, a furniture kit. It is seen from the road at 12 m and from across the city block
+   * at 100 m, so LOD0 keeps its full facade (the densest meshes in the set) while the
+   * voxel-decimated LOD1/LOD2 masses carry the distance. Facade maps are capped at 1024 like the
+   * rest of the world: a city streams dozens of buildings at once, and a 2048 ETC1S map holds
+   * about 2 MB in video memory each, so the street-level window grid must live at 1024 or the
+   * block simply does not fit. The ceilings sit just above the heaviest model actually in the set
+   * (the 31k-triangle, 2.5 MB brick facade) so they stay checkable: a new facade that arrives
+   * double that weight should fail here, not on a phone.
+   */
+  world: {
+    maxBytes: 3_500_000,
+    maxTriangles: 40_000,
+    maxTextureSize: 1024,
+    minLods: 3,
+    maxLods: 3,
+  },
+  /**
    * A scanned tree: the dominant silhouette of the world, seen from every distance at once —
    * roadside at 5 m and a hillside forest at 300 m in the same frame. Three levels are the
    * minimum that covers that range without a visible switch, and the triangle ceiling is what
